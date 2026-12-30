@@ -266,10 +266,10 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE180 | 2k video sending | active | an extra 2K step in the video quality slider for videos larger than Full HD |
 | FE181 | private channel preview | active | an invite link opens the channel to read; Join keeps it, closing it leaves. admins see the join and the leave. idea from [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) via [wbydc/TelegramPatches](https://github.com/wbydc/TelegramPatches), own implementation |
 | FE249 | all files access | active | the app is listed under "All files access" in Android settings; granting it there is optional and lets the attach menu browse storage directly. a user report says it also cures a freeze on some devices |
-| FE275 | direct permission setup | active | on first launch the app goes straight to the system screens for all files access and unknown app installs, without dialogs and without repeating a step |
-| FE276 | system file picker | removed | restored Telegram's internal file picker (2026-12-30) |
-| FE277 | keep uploaded originals | replaced | files chosen for upload stay in your storage when Telegram clears its cache, archives media or removes a message's cache | replaced by an app-owned upload cache copy (2026-12-30) |
-| FE278 | upload cache copy | active | files chosen for upload are copied into app-owned cache before sending, so clearing app cache or storage removes the app's copy while the original file stays untouched |
+| FE901 | direct permission setup | active | on first launch the app goes straight to the system screens for all files access and unknown app installs, without dialogs and without repeating a step |
+| FE902 | system file picker | removed | restored Telegram's internal file picker (2026-12-30) |
+| FE903 | keep uploaded originals | replaced | files chosen for upload stay in your storage when Telegram clears its cache, archives media or removes a message's cache | replaced by an app-owned upload cache copy (2026-12-30) |
+| FE904 | upload cache copy | active | files chosen for upload are copied into app-owned cache before sending, so clearing app cache or storage removes the app's copy while the original file stays untouched |
 | FE250 | iOS design switch | active | one group under design style turns the iOS chat list, chat header, input bar, button placement, message menu and bottom bar on or off together, each still adjustable on its own screen |
 | FE251 | tabbed settings pages | active | bottom bar, chat header, message design, input bar, appearance and chat list settings are split into tabs, with the preview pinned on top where the page has one. bar style and search place are one choice each |
 | FE211 | transfer progress text | active | optional estimated transfer speed above and percentage and loaded/total size below the download or upload circle on photos, videos and gifs; off by default (issue #168) |
@@ -1244,9 +1244,9 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E613 | deleted-reply-quote | active | send replies to kept deleted messages as quotes and their forwards as copies | |
 | E614 | sheet-switcher | active | pick the translator and copy the result from the translation window | |
 | E615 | thanos-empty-view | active | keep the delete animation from crashing on a row with no size | |
-| E616 | system-file-picker | removed | open the system file picker from the files button in the attach menu | restored Telegram's internal picker (2026-12-30) |
-| E617 | protect-uploaded-files | replaced | keep uploaded originals untouched by cache cleanup, archive moves and message cache deletion | replaced by upload-cache (2026-12-30) |
-| E618 | upload-cache | active | copy selected uploads into app-owned cache and remove the permanent uploaded-file protection guards | |
+| E901 | system-file-picker | removed | open the system file picker from the files button in the attach menu | restored Telegram's internal picker (2026-12-30) |
+| E902 | protect-uploaded-files | replaced | keep uploaded originals untouched by cache cleanup, archive moves and message cache deletion | replaced by upload-cache (2026-12-30) |
+| E903 | upload-cache | active | copy selected uploads into app-owned cache and remove the permanent uploaded-file protection guards | |
 
 ### patches: inugram (572)
 

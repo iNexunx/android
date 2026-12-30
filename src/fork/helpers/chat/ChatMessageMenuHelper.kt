@@ -1019,7 +1019,7 @@ internal object ChatMessageMenuHelper {
             loader.getPathToAttach(doc, true)?.let { out.add(it) }
             out.addAll(partialDownloadFiles(doc))
         }
-        return out.filterNot { ArchiveFiles.isOwned(it) }
+        return out.filterNot(ArchiveFiles::isOwned)
     }
 
     private fun clearMessageCaches(activity: ChatActivity, messages: List<MessageObject>) {

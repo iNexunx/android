@@ -17,7 +17,6 @@ object InuDefaults {
         "delete_for_both_messages",
         "dialogs_fab_hide_on_scroll",
         "dialogs_m3_separate_pinned",
-        "direct_permission_setup",
         "disable_bot_draft_top",
         "disable_browser_swipe_collapse",
         "disable_call_debug_upload",

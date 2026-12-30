@@ -1,18 +1,92 @@
-name: Build fork APK
+name: Sync upstream and build fork APK
 
 on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Daily check for upstream changes; scheduled runs also refresh the APK artifact.
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 concurrency:
-  group: build-fork-${{ github.ref }}
+  group: fork-main-sync-build
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  sync:
+    name: Sync with upstream
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+
+    outputs:
+      sha: ${{ steps.sync.outputs.sha }}
+      changed: ${{ steps.sync.outputs.changed }}
+
+    steps:
+      - name: Checkout fork main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Configure git identity
+        run: |
+          git config --global user.email ci@entinygram
+          git config --global user.name 'entinygram ci'
+
+      - name: Merge upstream and reapply fork changes
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream https://github.com/entinyGram/android.git
+          git fetch --no-tags upstream main
+          UPSTREAM_SHA="$(git rev-parse upstream/main)"
+          FORK_SHA="$(git rev-parse HEAD)"
+          echo "Fork before sync: $FORK_SHA"
+          echo "Upstream main: $UPSTREAM_SHA"
+
+          if git merge-base --is-ancestor "$UPSTREAM_SHA" HEAD; then
+            echo "Upstream main is already merged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "sha=$FORK_SHA" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          set +e
+          git merge --no-commit --no-ff "$UPSTREAM_SHA"
+          MERGE_RC=$?
+          set -e
+          echo "git merge exit code: $MERGE_RC"
+
+          python3 .github/fork/apply_fork_changes.py \
+            --upstream "$UPSTREAM_SHA" --fork "$FORK_SHA"
+
+          git -c commit.gpgsign=false commit --allow-empty \
+            -m "Merge upstream main ($UPSTREAM_SHA)"
+
+          if [ -n "$(git diff --name-only "$FORK_SHA" HEAD -- .github/workflows)" ]; then
+            echo "::error::Sync commit modifies .github/workflows; refusing to push."
+            git diff --name-status "$FORK_SHA" HEAD -- .github/workflows
+            exit 1
+          fi
+
+          git show --stat --oneline --summary HEAD
+          git push origin HEAD:main
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build arm64 release
+    needs: sync
     runs-on: ubuntu-24.04
     timeout-minutes: 180
 
@@ -38,6 +112,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ needs.sync.outputs.sha }}
           fetch-depth: 0
 
       - name: Configure git identity
@@ -186,7 +261,7 @@ jobs:
       - name: Build arm64
         working-directory: worktree
         env:
-          COMMIT_ID: ${{ github.sha }}
+          COMMIT_ID: ${{ needs.sync.outputs.sha }}
           INU_BUILD: ${{ steps.info.outputs.ver-code }}
           INU_BUILD_TYPE: release
           ABI_FILTERS: arm64-v8a

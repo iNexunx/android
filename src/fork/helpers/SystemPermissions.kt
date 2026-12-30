@@ -8,7 +8,6 @@ import android.os.Build
 import android.os.Environment
 import android.provider.Settings
 import androidx.core.content.edit
-import desu.inugram.InuConfig
 import org.telegram.messenger.FileLog
 
 object SystemPermissions {
@@ -18,7 +17,6 @@ object SystemPermissions {
 
     @JvmStatic
     fun onResume(activity: Activity) {
-        if (!InuConfig.DIRECT_PERMISSION_SETUP.value) return
         val prefs = InuPrefs.of(PREFS_NAME)
         val stage = prefs.getInt(KEY_STAGE, 0)
         when (stage) {
