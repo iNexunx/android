@@ -38,6 +38,7 @@ import desu.inugram.helpers.plugins.ui.RegisteredActionRow
 import desu.inugram.helpers.restrictions.RestrictedFeaturesHelper
 import desu.inugram.helpers.security.GhostHelper
 import desu.inugram.helpers.security.SelfDestructHelper
+import desu.inugram.helpers.storage.UploadedFiles
 import desu.inugram.helpers.translate.TranslateHelper
 import desu.inugram.helpers.translate.TranslationMenu
 import java.io.File
@@ -1019,7 +1020,7 @@ internal object ChatMessageMenuHelper {
             loader.getPathToAttach(doc, true)?.let { out.add(it) }
             out.addAll(partialDownloadFiles(doc))
         }
-        return out.filterNot(ArchiveFiles::isOwned)
+        return out.filterNot { ArchiveFiles.isOwned(it) || UploadedFiles.isProtected(it) }
     }
 
     private fun clearMessageCaches(activity: ChatActivity, messages: List<MessageObject>) {
@@ -1035,7 +1036,7 @@ internal object ChatMessageMenuHelper {
             for (msg in messages) {
                 for (file in cachedFilesForMessage(account, msg)) {
                     runCatching {
-                        if (file.exists() && !file.delete()) file.deleteOnExit()
+                        if (file.exists() && !UploadedFiles.isProtected(file) && !file.delete()) file.deleteOnExit()
                     }
                 }
                 msg.checkMediaExistance()

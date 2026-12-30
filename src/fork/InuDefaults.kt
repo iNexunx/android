@@ -91,7 +91,6 @@ object InuDefaults {
         "strip_tracking_params",
         "strip_tracking_params_on_paste",
         "suggest_custom_emoji_after",
-        "system_file_picker",
         "translate_auto_detect_lang",
         "translate_auto_fallback",
         "translate_web_previews",

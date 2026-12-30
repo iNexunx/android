@@ -441,7 +441,6 @@ object InuConfig {
     @JvmField val DISABLE_CONTACTS_PERMISSION_NAG = flag("disable_contacts_permission_nag")
     @JvmField val DISABLE_LOCKSCREEN_PERMISSION_NAG = flag("disable_lockscreen_permission_nag")
     @JvmField val DIRECT_PERMISSION_SETUP = flag("direct_permission_setup", exportable = false)
-    @JvmField val SYSTEM_FILE_PICKER = flag("system_file_picker", exportable = false)
 
     class PullDownActionItem : IntItem("pull_down_action", REVEAL_ARCHIVE) {
         companion object {

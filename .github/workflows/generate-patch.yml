@@ -12,12 +12,12 @@ permissions:
 
 env:
   UPSTREAM_COMMIT: 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
-  PATCH_PATH: media/system-file-picker.patch
-  PATCH_MESSAGE: Open the system file picker from the attach files tab.
+  PATCH_PATH: storage/protect-uploaded-files.patch
+  PATCH_MESSAGE: Protect uploaded files from cache cleanup and archive moves.
 
 jobs:
   generate:
-    name: Generate system-file-picker patch
+    name: Generate protect-uploaded-files patch
     runs-on: ubuntu-24.04
     timeout-minutes: 60
 
@@ -92,47 +92,94 @@ jobs:
         if: steps.exists.outputs.value == 'false'
         run: cargo entiny setup --no-submodules
 
-      - name: Add the system picker hook
+      - name: Drop the system picker and add uploaded-file protection
         if: steps.exists.outputs.value == 'false'
         run: |
+          git -C worktree log -1 --format=%B | grep -q '^Entiny-Patch: media/system-file-picker.patch$'
+          git -C worktree reset --hard HEAD^
+          rm -f patches/media/system-file-picker.patch
           python3 - <<'PY'
           from pathlib import Path
 
-          path = Path("worktree/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java")
-          lines = path.read_text().splitlines(keepends=True)
-          anchor = "                    if (!documentsEnabled && checkCanRemoveRestrictionsByBoosts()) {\n"
-          if lines.count(anchor) != 1:
-              raise SystemExit(f"expected one hook anchor, found {lines.count(anchor)}")
-          index = lines.index(anchor)
-          if lines[index + 1] != "                        return;\n":
-              raise SystemExit("unexpected hook body after anchor")
-          if lines[index + 2] != "                    }\n":
-              raise SystemExit("unexpected hook block end after anchor")
-          lines.insert(
-              index + 3,
-              "                    if (documentsEnabled && desu.inugram.helpers.media.DocumentPickerHelper.launch(this)) return;\n",
+          file_loader = Path("worktree/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java")
+          text = file_loader.read_text()
+
+          upload_anchor = (
+              "    public void uploadFile(final String location, final boolean encrypted, final boolean small, final long estimatedSize, final int type, boolean forceSmallFile) {\n"
+              "        if (location == null) {\n"
+              "            return;\n"
+              "        }\n"
+              "        fileLoaderQueue.postRunnable(() -> {\n"
           )
-          path.write_text("".join(lines))
+          if text.count(upload_anchor) != 1:
+              raise SystemExit(f"expected one upload anchor, found {text.count(upload_anchor)}")
+          text = text.replace(
+              upload_anchor,
+              (
+                  "    public void uploadFile(final String location, final boolean encrypted, final boolean small, final long estimatedSize, final int type, boolean forceSmallFile) {\n"
+                  "        if (location == null) {\n"
+                  "            return;\n"
+                  "        }\n"
+                  "        desu.inugram.helpers.storage.UploadedFiles.protect(location);\n"
+                  "        fileLoaderQueue.postRunnable(() -> {\n"
+              ),
+              1,
+          )
+
+          delete_anchor = (
+              "                if (desu.inugram.helpers.archive.ArchiveFiles.isAwaited(file)) {\n"
+              "                    continue;\n"
+              "                }\n"
+          )
+          if text.count(delete_anchor) != 1:
+              raise SystemExit(f"expected one delete guard anchor, found {text.count(delete_anchor)}")
+          text = text.replace(
+              delete_anchor,
+              (
+                  "                if (desu.inugram.helpers.archive.ArchiveFiles.isAwaited(file) || desu.inugram.helpers.storage.UploadedFiles.isProtected(file)) {\n"
+                  "                    continue;\n"
+                  "                }\n"
+              ),
+              1,
+          )
+          file_loader.write_text(text)
+
+          download_controller = Path("worktree/TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java")
+          text = download_controller.read_text()
+          download_anchor = "                        if (!desu.inugram.helpers.archive.ArchiveFiles.isOwned(file)) file.delete();\n"
+          if text.count(download_anchor) != 1:
+              raise SystemExit(f"expected one download delete anchor, found {text.count(download_anchor)}")
+          text = text.replace(
+              download_anchor,
+              "                        if (!desu.inugram.helpers.archive.ArchiveFiles.isOwned(file) && !desu.inugram.helpers.storage.UploadedFiles.isProtected(file)) file.delete();\n",
+              1,
+          )
+          download_controller.write_text(text)
           PY
 
       - name: Commit the hook and register the patch
         if: steps.exists.outputs.value == 'false'
         run: |
-          git -C worktree add TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+          git -C worktree add TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java
           git -C worktree commit -m "$PATCH_MESSAGE"
           cargo entiny patch "$PATCH_PATH"
           cargo entiny export
 
       - name: Verify the exported stack
         if: steps.exists.outputs.value == 'false'
-        run: cargo entiny export --check
+        run: |
+          test ! -e patches/media/system-file-picker.patch
+          grep -q 'patches."storage/protect-uploaded-files.patch"' patches.toml
+          ! grep -q 'patches."media/system-file-picker.patch"' patches.toml
+          cargo entiny export --check
 
       - name: Commit the generated patch files
         if: steps.exists.outputs.value == 'false'
         run: |
-          git add "patches/$PATCH_PATH" patches.toml
+          git rm .github/workflows/generate-patch.yml
+          git add patches.toml "patches/$PATCH_PATH" patches/media/system-file-picker.patch
           git diff --cached --stat
-          git commit -m "[media] add the system file picker stock patch"
+          git commit -m "[storage] protect uploaded originals from cache cleanup"
           git push origin HEAD:main
 
       - name: Lint patches

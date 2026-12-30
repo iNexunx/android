@@ -8,6 +8,7 @@ import desu.inugram.InuHooks
 import desu.inugram.helpers.exec
 import desu.inugram.helpers.readList
 import desu.inugram.helpers.savepoint
+import desu.inugram.helpers.storage.UploadedFiles
 import desu.inugram.ui.settings.ArchiveLimitsActivity
 import java.io.File
 import java.io.FileOutputStream
@@ -105,7 +106,7 @@ object ArchiveFiles {
 
     // entiny: stickers are shared by every chat, public gallery folders and files outside telegram's folders belong to the user
     private fun isMovable(file: File): Boolean {
-        if (file.extension.lowercase() in STICKER_EXTENSIONS || isOwned(file)) return false
+        if (file.extension.lowercase() in STICKER_EXTENSIONS || isOwned(file) || UploadedFiles.isProtected(file)) return false
         val path = canonical(file) ?: return false
         val telegram = intArrayOf(
             FileLoader.MEDIA_DIR_IMAGE, FileLoader.MEDIA_DIR_AUDIO, FileLoader.MEDIA_DIR_VIDEO,
@@ -145,7 +146,7 @@ object ArchiveFiles {
         guarded.isNotEmpty() && (0 until UserConfig.MAX_ACCOUNT_COUNT).all { !UserConfig.getInstance(it).isClientActivated || it in guarded }
 
     @JvmStatic
-    fun mayDelete(file: File): Boolean = !isAwaited(file) && isReady()
+    fun mayDelete(file: File): Boolean = !isAwaited(file) && !UploadedFiles.isProtected(file) && isReady()
 
     private fun loadAwaited() = ArchiveDatabase.use { db ->
         val names = newNames()
@@ -239,7 +240,7 @@ object ArchiveFiles {
     // entiny: the file goes first, a row left without its file is dropped by the next sweep or eviction
     private fun remove(db: SQLiteDatabase, row: Row): Boolean {
         val file = File(row.path)
-        if (isOwned(file) && file.exists() && (isUnimported(file) || !file.delete())) return false
+        if (isOwned(file) && !UploadedFiles.isProtected(file) && file.exists() && (isUnimported(file) || !file.delete())) return false
         db.exec("DELETE FROM entiny_files WHERE key = ?", row.key)
         places.remove(row.key)
         used = -1L
@@ -391,7 +392,7 @@ object ArchiveFiles {
     private fun transfer(row: Row, source: File, target: File, movable: Boolean): Boolean {
         var size = source.length()
         if (size <= 0) return false
-        val move = movable && !isOwned(source) && !isBusy(source)
+        val move = movable && !isOwned(source) && !isBusy(source) && !UploadedFiles.isProtected(source)
         if (target.length() != size) {
             if (move && ArchiveDatabase.use { !isShared(it, row, source) && source.renameTo(target) }) {
                 if (moved.size >= 1000) moved.clear()
@@ -678,7 +679,7 @@ object ArchiveFiles {
         if (ArchiveDatabase.exists()) sweep()
         for (root in savedRoots()) {
             for (file in File(root, "account_$userId").listFiles().orEmpty()) {
-                if (isRegular(file) && isOwned(file) && !isAwaited(file) && recordsOf(file).isEmpty()) file.delete()
+                if (isRegular(file) && isOwned(file) && !isAwaited(file) && !UploadedFiles.isProtected(file) && recordsOf(file).isEmpty()) file.delete()
             }
         }
         done()
@@ -780,7 +781,7 @@ object ArchiveFiles {
     private fun deleteFile(file: File): Boolean {
         val records = recordsOf(file)
         if (records.isNotEmpty()) return ArchiveDatabase.use { db -> records.all { remove(db, it) } }
-        return isOwned(file) && file.delete()
+        return isOwned(file) && !UploadedFiles.isProtected(file) && file.delete()
     }
 
     internal fun clear(before: Long, done: (Boolean) -> Unit) = post {
