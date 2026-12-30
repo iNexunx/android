@@ -1,0 +1,182 @@
+name: Generate stock patch
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: generate-patch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  UPSTREAM_COMMIT: 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+  PATCH_PATH: storage/upload-cache.patch
+  PATCH_MESSAGE: Copy selected uploads into app-owned cache.
+
+jobs:
+  generate:
+    name: Generate upload-cache patch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config --global user.email iNexunx@users.noreply.github.com
+          git config --global user.name iNexunx
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Cache project tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.cargo/registry
+            tools/entiny/target
+          key: ${{ runner.os }}-entiny-patch-${{ hashFiles('tools/entiny/Cargo.lock') }}-${{ hashFiles('tools/entiny/src/**') }}
+          restore-keys: |
+            ${{ runner.os }}-entiny-patch-${{ hashFiles('tools/entiny/Cargo.lock') }}-
+            ${{ runner.os }}-entiny-patch-
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: entinyGram/engine
+          path: engine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cargo.toml
+            /Cargo.lock
+            /tools/src/
+            /bridge/
+            /scanner/host/
+            /inugram/types/grants.json
+            /inugram/types/package.json
+            /exteragram/manifest/
+            /exteragram/overlay/strings/
+            /exteragram/overlay/res/drawable/inu_engine_*.xml
+            /exteragram/overlay/engine/java/de/robv/android/xposed/
+            /exteragram/overlay/src/fork/helpers/plugins/PythonEngineBridge.kt
+            /exteragram/overlay/src/fork/ui/settings/PythonGrantRow.kt
+
+      - name: Check whether the patch already exists
+        id: exists
+        run: |
+          if [ -f "patches/$PATCH_PATH" ]; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report existing patch
+        if: steps.exists.outputs.value == 'true'
+        run: echo "patches/$PATCH_PATH already exists on this ref; nothing to generate."
+
+      - name: Create shallow stock worktree at the pinned commit
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          mkdir -p worktree
+          cd worktree
+          git init -q
+          git remote add upstream https://github.com/TelegramMessenger/Telegram-Android
+          git fetch --depth 1 upstream "$UPSTREAM_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Import the patch stack
+        if: steps.exists.outputs.value == 'false'
+        run: cargo entiny setup --no-submodules
+
+      - name: Replace uploaded-file protection with the upload cache copy
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          git -C worktree log -1 --format=%B | grep -q '^Entiny-Patch: storage/protect-uploaded-files.patch$'
+          git -C worktree reset --hard HEAD^
+          rm -f patches/storage/protect-uploaded-files.patch
+          python3 - <<'PY'
+          from pathlib import Path
+
+          helper = Path("worktree/TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java")
+          text = helper.read_text()
+
+          anchor = (
+              "        if (path != null && AndroidUtilities.isInternalUri(Uri.fromFile(new File(path)))) {\n"
+              "            return ERROR_TYPE_UNSUPPORTED;\n"
+              "        }\n"
+              "        MimeTypeMap myMime = MimeTypeMap.getSingleton();\n"
+          )
+          if text.count(anchor) != 1:
+              raise SystemExit(f"expected one upload path anchor, found {text.count(anchor)}")
+          text = text.replace(
+              anchor,
+              (
+                  "        if (path != null && AndroidUtilities.isInternalUri(Uri.fromFile(new File(path)))) {\n"
+                  "            return ERROR_TYPE_UNSUPPORTED;\n"
+                  "        }\n"
+                  "        if (path != null && path.length() > 0) {\n"
+                  "            File uploadSource = new File(path);\n"
+                  "            if (!uploadSource.isFile() || uploadSource.length() == 0) {\n"
+                  "                return ERROR_TYPE_UNSUPPORTED;\n"
+                  "            }\n"
+                  "            if (!FileLoader.checkUploadFileSize(accountInstance.getCurrentAccount(), uploadSource.length())) {\n"
+                  "                return ERROR_TYPE_FILE_TOO_LARGE;\n"
+                  "            }\n"
+                  "            String uploadPath = desu.inugram.helpers.storage.UploadCache.copyToCache(path);\n"
+                  "            if (uploadPath == null) {\n"
+                  "                return ERROR_TYPE_UNSUPPORTED;\n"
+                  "            }\n"
+                  "            path = uploadPath;\n"
+                  "        }\n"
+                  "        MimeTypeMap myMime = MimeTypeMap.getSingleton();\n"
+              ),
+              1,
+          )
+          helper.write_text(text)
+          PY
+
+      - name: Commit the hook and register the patch
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          git -C worktree add TMessagesProj/src/main/java/org/telegram/messenger/SendMessagesHelper.java
+          git -C worktree commit -m "$PATCH_MESSAGE"
+          cargo entiny patch "$PATCH_PATH"
+          cargo entiny export
+
+      - name: Verify the exported stack
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          test ! -e patches/storage/protect-uploaded-files.patch
+          grep -q 'patches."storage/upload-cache.patch"' patches.toml
+          ! grep -q 'patches."storage/protect-uploaded-files.patch"' patches.toml
+          grep -q 'UploadCache.copyToCache(path)' "patches/$PATCH_PATH"
+          ! grep -q 'UploadedFiles' "patches/$PATCH_PATH"
+          cargo entiny export --check
+
+      - name: Commit the generated patch files
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          git rm .github/workflows/generate-patch.yml
+          git add patches.toml "patches/$PATCH_PATH" patches/storage/protect-uploaded-files.patch
+          git diff --cached --stat
+          git commit -m "[storage] copy selected uploads into app-owned cache"
+          git push origin HEAD:main
+
+      - name: Lint patches
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny lint-patches --check
+
+      - name: Run source checker
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny checker
+
+      - name: Check translations
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny check-translations
