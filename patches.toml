@@ -4102,7 +4102,7 @@ author = "Oleksii Kulinich entaytion@gmail.com"
 date = "2026-12-29T11:04:40+02:00"
 message = "Give the delete effect a nonzero bitmap when the removed row has no size."
 
-[patches."storage/protect-uploaded-files.patch"]
+[patches."storage/upload-cache.patch"]
 author = "iNexunx iNexunx@users.noreply.github.com"
-date = "2026-12-30T03:43:52Z"
-message = "Protect uploaded files from cache cleanup and archive moves."
+date = "2026-12-30T05:40:29Z"
+message = "Copy selected uploads into app-owned cache."
