@@ -1,0 +1,34 @@
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java b/TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java
+index 89a9103066..dc43bb626b 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/DownloadController.java
+@@ -1730,7 +1730,7 @@ public class DownloadController extends BaseController implements NotificationCe
+ 
+                     try {
+                         File file = FileLoader.getInstance(currentAccount).getPathToMessage(messageObjects.get(i).messageOwner);
+-                        if (!desu.inugram.helpers.archive.ArchiveFiles.isOwned(file)) file.delete();
++                        if (!desu.inugram.helpers.archive.ArchiveFiles.isOwned(file) && !desu.inugram.helpers.storage.UploadedFiles.isProtected(file)) file.delete();
+                     } catch (Exception e) {
+                         FileLog.e(e);
+                     }
+diff --git a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
+index c247e87530..e97039b8e3 100644
+--- a/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
++++ b/TMessagesProj/src/main/java/org/telegram/messenger/FileLoader.java
+@@ -431,6 +431,7 @@ public class FileLoader extends BaseController {
+         if (location == null) {
+             return;
+         }
++        desu.inugram.helpers.storage.UploadedFiles.protect(location);
+         fileLoaderQueue.postRunnable(() -> {
+             if (encrypted) {
+                 if (uploadOperationPathsEnc.containsKey(location)) {
+@@ -1799,7 +1800,7 @@ public class FileLoader extends BaseController {
+         fileLoaderQueue.postRunnable(() -> {
+             for (int a = 0; a < files.size(); a++) {
+                 File file = files.get(a);
+-                if (desu.inugram.helpers.archive.ArchiveFiles.isAwaited(file)) {
++                if (desu.inugram.helpers.archive.ArchiveFiles.isAwaited(file) || desu.inugram.helpers.storage.UploadedFiles.isProtected(file)) {
+                     continue;
+                 }
+                 File encrypted = new File(file.getAbsolutePath() + ".enc");
