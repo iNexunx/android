@@ -440,6 +440,7 @@ object InuConfig {
     @JvmField val DISABLE_SWIPE_TO_HIDE_GENERAL_TOPIC = flag("disable_swipe_to_hide_general_topic")
     @JvmField val DISABLE_CONTACTS_PERMISSION_NAG = flag("disable_contacts_permission_nag")
     @JvmField val DISABLE_LOCKSCREEN_PERMISSION_NAG = flag("disable_lockscreen_permission_nag")
+    @JvmField val DIRECT_PERMISSION_SETUP = flag("direct_permission_setup", exportable = false)
 
     class PullDownActionItem : IntItem("pull_down_action", REVEAL_ARCHIVE) {
         companion object {

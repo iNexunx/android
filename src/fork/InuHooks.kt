@@ -11,6 +11,7 @@ import desu.inugram.helpers.ProxyVpnHelper
 import desu.inugram.helpers.SafeModeHelper
 import desu.inugram.helpers.ShortcutHelper
 import desu.inugram.helpers.SplashScreenHelper
+import desu.inugram.helpers.SystemPermissions
 import desu.inugram.helpers.UrlCleanerHelper
 import desu.inugram.helpers.cloud.CloudSettingsHelper
 import desu.inugram.helpers.dialogs.DrawerHelper
@@ -448,6 +449,7 @@ object InuHooks {
         PluginManager.onAppInteractive()
         desu.inugram.helpers.plugins.PluginCrashDialog.maybeShow(launchActivity)
         // #endif
+        SystemPermissions.onResume(launchActivity)
     }
 
     @JvmStatic

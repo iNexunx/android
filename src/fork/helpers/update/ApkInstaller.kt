@@ -27,6 +27,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import desu.inugram.helpers.NotificationsHelper
+import desu.inugram.helpers.SystemPermissions
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLoader
@@ -74,8 +75,8 @@ object ApkInstaller {
     fun installFromFile(activity: Activity, apk: File) {
         if (!apk.exists()) return
         if (dialog?.isShowing == true) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !activity.packageManager.canRequestPackageInstalls()) {
-            AlertsCreator.createApkRestrictedDialog(activity, null).show()
+        if (!SystemPermissions.canInstallPackages(activity)) {
+            SystemPermissions.openUnknownSourcesSettings(activity)
             return
         }
 

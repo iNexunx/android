@@ -3,9 +3,9 @@ package desu.inugram
 import android.app.Activity
 import android.content.Context
 import android.view.ViewGroup
+import desu.inugram.helpers.SystemPermissions
 import desu.inugram.helpers.update.ApkInstaller
 import desu.inugram.helpers.update.UpdateHelper
-import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.ApplicationLoaderImpl as BaseApplicationLoaderImpl
 import org.telegram.messenger.BetaUpdate
 import org.telegram.messenger.FileLoader
@@ -15,7 +15,6 @@ import org.telegram.messenger.IMapsProvider
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
-import org.telegram.ui.Components.AlertsCreator
 import org.telegram.ui.IUpdateLayout
 import desu.inugram.helpers.maps.MapsHelper
 
@@ -39,12 +38,9 @@ class ApplicationLoaderImpl : BaseApplicationLoaderImpl() {
     private var popup: UpdateAppAlertDialog? = null
 
     override fun checkApkInstallPermissions(context: Context): Boolean {
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O) return true
-        if (!ApplicationLoader.applicationContext.packageManager.canRequestPackageInstalls()) {
-            AlertsCreator.createApkRestrictedDialog(context, null).show()
-            return false
-        }
-        return true
+        if (SystemPermissions.canInstallPackages(context)) return true
+        SystemPermissions.openUnknownSourcesSettings(context)
+        return false
     }
 
     override fun openApkInstall(activity: Activity, document: TLRPC.Document): Boolean {
