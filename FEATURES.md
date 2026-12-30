@@ -267,6 +267,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE181 | private channel preview | active | an invite link opens the channel to read; Join keeps it, closing it leaves. admins see the join and the leave. idea from [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) via [wbydc/TelegramPatches](https://github.com/wbydc/TelegramPatches), own implementation |
 | FE249 | all files access | active | the app is listed under "All files access" in Android settings; granting it there is optional and lets the attach menu browse storage directly. a user report says it also cures a freeze on some devices |
 | FE275 | direct permission setup | active | on first launch the app goes straight to the system screens for all files access and unknown app installs, without dialogs and without repeating a step |
+| FE276 | system file picker | active | the files tab of the attach menu opens the system file picker instead of reading storage directly |
 | FE250 | iOS design switch | active | one group under design style turns the iOS chat list, chat header, input bar, button placement, message menu and bottom bar on or off together, each still adjustable on its own screen |
 | FE251 | tabbed settings pages | active | bottom bar, chat header, message design, input bar, appearance and chat list settings are split into tabs, with the preview pinned on top where the page has one. bar style and search place are one choice each |
 | FE211 | transfer progress text | active | optional estimated transfer speed above and percentage and loaded/total size below the download or upload circle on photos, videos and gifs; off by default (issue #168) |
@@ -1241,6 +1242,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E613 | deleted-reply-quote | active | send replies to kept deleted messages as quotes and their forwards as copies | |
 | E614 | sheet-switcher | active | pick the translator and copy the result from the translation window | |
 | E615 | thanos-empty-view | active | keep the delete animation from crashing on a row with no size | |
+| E616 | system-file-picker | active | open the system file picker from the files button in the attach menu | |
 
 ### patches: inugram (572)
 
