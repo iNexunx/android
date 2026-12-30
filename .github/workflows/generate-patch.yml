@@ -1,0 +1,151 @@
+name: Generate stock patch
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: generate-patch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  UPSTREAM_COMMIT: 4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7
+  PATCH_PATH: media/system-file-picker.patch
+  PATCH_MESSAGE: Open the system file picker from the attach files tab.
+
+jobs:
+  generate:
+    name: Generate system-file-picker patch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config --global user.email iNexunx@users.noreply.github.com
+          git config --global user.name iNexunx
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
+      - name: Cache project tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.cargo/registry
+            tools/entiny/target
+          key: ${{ runner.os }}-entiny-patch-${{ hashFiles('tools/entiny/Cargo.lock') }}-${{ hashFiles('tools/entiny/src/**') }}
+          restore-keys: |
+            ${{ runner.os }}-entiny-patch-${{ hashFiles('tools/entiny/Cargo.lock') }}-
+            ${{ runner.os }}-entiny-patch-
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: entinyGram/engine
+          path: engine
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Cargo.toml
+            /Cargo.lock
+            /tools/src/
+            /bridge/
+            /scanner/host/
+            /inugram/types/grants.json
+            /inugram/types/package.json
+            /exteragram/manifest/
+            /exteragram/overlay/strings/
+            /exteragram/overlay/res/drawable/inu_engine_*.xml
+            /exteragram/overlay/engine/java/de/robv/android/xposed/
+            /exteragram/overlay/src/fork/helpers/plugins/PythonEngineBridge.kt
+            /exteragram/overlay/src/fork/ui/settings/PythonGrantRow.kt
+
+      - name: Check whether the patch already exists
+        id: exists
+        run: |
+          if [ -f "patches/$PATCH_PATH" ]; then
+            echo "value=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report existing patch
+        if: steps.exists.outputs.value == 'true'
+        run: echo "patches/$PATCH_PATH already exists on this ref; nothing to generate."
+
+      - name: Create shallow stock worktree at the pinned commit
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          mkdir -p worktree
+          cd worktree
+          git init -q
+          git remote add upstream https://github.com/TelegramMessenger/Telegram-Android
+          git fetch --depth 1 upstream "$UPSTREAM_COMMIT"
+          git checkout -q FETCH_HEAD
+
+      - name: Import the patch stack
+        if: steps.exists.outputs.value == 'false'
+        run: cargo entiny setup --no-submodules
+
+      - name: Add the system picker hook
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("worktree/TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java")
+          lines = path.read_text().splitlines(keepends=True)
+          anchor = "                    if (!documentsEnabled && checkCanRemoveRestrictionsByBoosts()) {\n"
+          if lines.count(anchor) != 1:
+              raise SystemExit(f"expected one hook anchor, found {lines.count(anchor)}")
+          index = lines.index(anchor)
+          if lines[index + 1] != "                        return;\n":
+              raise SystemExit("unexpected hook body after anchor")
+          if lines[index + 2] != "                    }\n":
+              raise SystemExit("unexpected hook block end after anchor")
+          lines.insert(
+              index + 3,
+              "                    if (documentsEnabled && desu.inugram.helpers.media.DocumentPickerHelper.launch(this)) return;\n",
+          )
+          path.write_text("".join(lines))
+          PY
+
+      - name: Commit the hook and register the patch
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          git -C worktree add TMessagesProj/src/main/java/org/telegram/ui/Components/ChatAttachAlert.java
+          git -C worktree commit -m "$PATCH_MESSAGE"
+          cargo entiny patch "$PATCH_PATH"
+          cargo entiny export
+
+      - name: Verify the exported stack
+        if: steps.exists.outputs.value == 'false'
+        run: cargo entiny export --check
+
+      - name: Commit the generated patch files
+        if: steps.exists.outputs.value == 'false'
+        run: |
+          git add "patches/$PATCH_PATH" patches.toml
+          git diff --cached --stat
+          git commit -m "[media] add the system file picker stock patch"
+          git push origin HEAD:main
+
+      - name: Lint patches
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny lint-patches --check
+
+      - name: Run source checker
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny checker
+
+      - name: Check translations
+        if: steps.exists.outputs.value == 'false'
+        continue-on-error: true
+        run: cargo entiny check-translations
