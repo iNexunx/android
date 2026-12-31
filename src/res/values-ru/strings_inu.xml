@@ -673,6 +673,7 @@
     <string name="InuDeviceSpoofHideTzInfo">Сообщать UTC вместо настоящего часового пояса.</string>
     <string name="InuDeviceSpoofInfo">Настройка отображения этого приложения в Настройки → Устройства.</string>
     <string name="InuDeviceSpoofInvalid">Некорректное значение. Допускается обычный текст без переносов строк (до %1$d символов).</string>
+    <string name="InuDeviceSpoofLoginHint">Выберите данные устройства до входа. Примените изменения и перезапустите приложение до запроса кода или другого способа входа. Текущие сеансы сохранят свои данные.</string>
     <string name="InuDeviceSpoofModel">Модель устройства</string>
     <string name="InuDeviceSpoofNotSet">Не изменено</string>
     <string name="InuDeviceSpoofPreset">Устройство</string>
@@ -680,11 +681,12 @@
     <string name="InuDeviceSpoofPresetRandom">Случайно при каждом запуске</string>
     <string name="InuDeviceSpoofPresetReal">Реальное устройство</string>
     <string name="InuDeviceSpoofPreview">Как это будет выглядеть</string>
+    <string name="InuDeviceSpoofSession">Данные сеанса</string>
     <string name="InuDeviceSpoofSystem">Версия системы</string>
     <string name="InuDeviceSpoofVerify">Проверить, что видит Telegram</string>
     <string name="InuDeviceSpoofVerifyFailed">Не удалось загрузить сессии.</string>
-    <string name="InuDeviceSpoofVerifyMatch">Совпадает с заданными настройками.</string>
-    <string name="InuDeviceSpoofVerifyMismatch">Пока не совпадает. Нужен перезапуск приложения; сервер может хранить название с начала этой сессии.</string>
+    <string name="InuDeviceSpoofVerifyMatch">Модель устройства и версия системы совпадают с сохранёнными данными сеанса.</string>
+    <string name="InuDeviceSpoofVerifyMismatch">Модель устройства или версия системы отличается от сохранённых данных сеанса.</string>
     <string name="InuDeviceSpoofVerifyResult">Telegram видит для этой сессии:\nУстройство: %1$s\nСистема: %2$s\nПриложение: %3$s %4$s\n\nОжидается:\nУстройство: %5$s\nСистема: %6$s\n\n%7$s</string>
     <string name="InuDeviceSpoofWarning">Меняются только сообщаемые данные устройства. IP, активность, подпись приложения и аттестация остаются настоящими — Telegram всё равно увидит неофициальный клиент. Может нарушать ToS. Нужен перезапуск.</string>
     <string name="InuDialogAvatarOpensProfile">Нажатие на аватар открывает профиль</string>
@@ -950,6 +952,7 @@
     <string name="InuFormattingPopupItems">Кнопки меню</string>
     <string name="InuFormattingPopupItemsInfo">Долгое нажатие — изменить порядок. Касание — скрыть/показать.</string>
     <string name="InuFormattingPopupReset">Сбросить по умолчанию</string>
+    <string name="InuFormattingPopupText">Текст вместо значков</string>
     <string name="InuForumSectionsCards">Секции-карточки в темах форума</string>
     <string name="InuForwardAll">Переслать все сообщения</string>
     <string name="InuForwardAllConfirm">Все сообщения этого чата, которые можно переслать, уйдут в выбранные чаты пачками по 100, начиная со старых. Это может занять время.</string>
@@ -1214,7 +1217,6 @@
     <string name="InuMessageMenuTriggerBoth">Нажатие или удержание</string>
     <string name="InuMessageMenuSwipe">Выбор свайпом</string>
     <string name="InuMessageMenuSwipeInfo">Жест к нужному пункту и отпускание выполняют действие</string>
-    <string name="InuNewProfileDesign">Новый дизайн профиля</string>
     <string name="InuProfileDates">Даты группы и канала</string>
     <string name="InuProfileUpgraded">Преобразование в супергруппу: %s</string>
     <string name="InuProfileEarliest">Первое доступное сообщение: %s</string>
@@ -1427,6 +1429,7 @@
     <string name="InuMd3PlayerTracks_one">%1$d трек</string>
     <string name="InuMd3PlayerTracks_other">%1$d трека</string>
     <string name="InuMd3PlayerUpNext">Далее</string>
+    <string name="InuMathFormulas">Отображать формулы LaTeX в сообщениях</string>
     <string name="InuMediaAndCalls">Медиа и звонки</string>
     <string name="InuMediaSaving">Сохранение и отправка</string>
     <string name="InuMediaSpoilerLabel">Спойлер</string>
@@ -2153,6 +2156,10 @@
     <string name="InuProfileInfoRowsOrderInfo">Настройка телефона, «О себе» и юзернейма в профиле: перетаскивание меняет порядок, переключатель скрывает.</string>
     <string name="InuProfileInfoRowsReset">Сбросить по умолчанию</string>
     <string name="InuProfileJoinDate">Дата вступления</string>
+    <string name="InuLocalProfilePhotos">Скрывать фото профиля отдельных пользователей</string>
+    <string name="InuLocalProfilePhotosInfo">В меню профиля можно скрыть или вернуть фото на этом устройстве. При отключении функции все фото снова видны, а ваш выбор сохраняется.</string>
+    <string name="InuLocalProfilePhotoHide">Скрыть фото профиля на этом устройстве</string>
+    <string name="InuLocalProfilePhotoShow">Снова показывать фото профиля</string>
     <string name="InuProfilePhotoGradientFade">Отключить размытие фото профиля</string>
     <string name="InuProfilePhotosDeleted">Все фото профиля удалены</string>
     <string name="InuProfilePhotosDeletedCount">Удалено %1$d фото профиля</string>
@@ -2374,7 +2381,10 @@
     <string name="InuSearchFilterRound">Кружочки</string>
     <string name="InuSearchFilterVideos">Видео</string>
     <string name="InuSearchFilterVoice">Голосовые</string>
+    <string name="InuAdvancedGlobalSearch">Расширенный поиск сообщений в основном поиске</string>
+    <string name="InuAdvancedGlobalSearchInfo">Используйте from:, type:, ext:, after:, before:, кавычки или -слово. Для учёта регистра начните с case:. После запроса можно добавить regex:, например report regex:202[56]. Фильтры применяются к результатам Telegram.</string>
     <string name="InuSearchFromGlobal">Глобальный выбор отправителя</string>
+    <string name="InuSearchServerFilters">Объединять фильтры по отправителю, медиа и дате на сервере при поиске в чате</string>
     <string name="InuSearchJoinedChannels">Показывать подписки в поиске по каналам</string>
     <string name="InuSearchFromGlobalInfo">При фильтрации поиска в чате по отправителю также включать пользователей, найденных глобально, а не только участников чата</string>
     <string name="InuSearchOpenLink">Открыть %1$s</string>
@@ -2989,4 +2999,8 @@
     <string name="InuQuoteDeletedRepliesInfo">Ответ на сохранённое удалённое сообщение отправляет его цитатой, а пересылка отправляет копию.</string>
     <string name="InuTranslateSheetSwitcher">Выбор переводчика</string>
     <string name="InuTranslateSheetSwitcherInfo">Нажмите на заголовок окна перевода, чтобы выбрать переводчик. Добавляет кнопку «Копировать».</string>
+    <string name="InuBestStoryPlayback">Лучшее качество просмотра историй</string>
+    <string name="InuBestStoryPlaybackInfo">Использовать лучшее доступное аккаунту видео даже в роуминге. Расход трафика увеличится.</string>
+    <string name="InuBestStoryPosts">Публикация историй в высоком качестве</string>
+    <string name="InuBestStoryPostsInfo">Видео с битрейтом 3 Мбит/с и фото 1080 × 1920.</string>
 </resources>

@@ -672,6 +672,7 @@
     <string name="InuDeviceSpoofHideTzInfo">Comunica UTC al posto del fuso orario reale.</string>
     <string name="InuDeviceSpoofInfo">Cambia come questa app appare in Impostazioni → Dispositivi.</string>
     <string name="InuDeviceSpoofInvalid">Valore non valido. Usa testo semplice senza a capo (fino a %1$d caratteri).</string>
+    <string name="InuDeviceSpoofLoginHint">Scegli i dati del dispositivo prima di accedere. Applica le modifiche e riavvia prima di richiedere un codice o usare un altro metodo di accesso. Le sessioni esistenti conservano i dati salvati.</string>
     <string name="InuDeviceSpoofModel">Modello del dispositivo</string>
     <string name="InuDeviceSpoofNotSet">Non modificato</string>
     <string name="InuDeviceSpoofPreset">Dispositivo</string>
@@ -679,11 +680,12 @@
     <string name="InuDeviceSpoofPresetRandom">Casuale a ogni avvio</string>
     <string name="InuDeviceSpoofPresetReal">Dispositivo reale</string>
     <string name="InuDeviceSpoofPreview">Come apparirà</string>
+    <string name="InuDeviceSpoofSession">Dati salvati della sessione</string>
     <string name="InuDeviceSpoofSystem">Versione del sistema</string>
     <string name="InuDeviceSpoofVerify">Controlla cosa vede Telegram</string>
     <string name="InuDeviceSpoofVerifyFailed">Impossibile caricare le sessioni.</string>
-    <string name="InuDeviceSpoofVerifyMatch">Corrisponde alle impostazioni configurate.</string>
-    <string name="InuDeviceSpoofVerifyMismatch">Non corrisponde ancora. Riavvia prima l\'app; il server può conservare il nome di quando è stata creata questa sessione.</string>
+    <string name="InuDeviceSpoofVerifyMatch">Il modello e la versione del sistema corrispondono ai dati salvati per questa sessione.</string>
+    <string name="InuDeviceSpoofVerifyMismatch">Il modello o la versione del sistema non corrispondono ai dati salvati per questa sessione.</string>
     <string name="InuDeviceSpoofVerifyResult">Telegram vede per questa sessione:
 Dispositivo: %1$s
 Sistema: %2$s
@@ -955,6 +957,7 @@ Tocca per personalizzare…</string>
     <string name="InuFormattingPopupItems">Pulsanti del popup</string>
     <string name="InuFormattingPopupItemsInfo">Tieni premuto per riordinare. Tocca per attivare/disattivare la visibilità.</string>
     <string name="InuFormattingPopupReset">Ripristina predefiniti</string>
+    <string name="InuFormattingPopupText">Testo al posto delle icone</string>
     <string name="InuForumSectionsCards">Sezioni a schede negli argomenti del forum</string>
     <string name="InuForwardAll">Inoltra tutti i messaggi</string>
     <string name="InuForwardAllConfirm">Ogni messaggio di questa chat che si può inoltrare va alle chat scelte in blocchi da 100, dal più vecchio. Può richiedere un po\' di tempo.</string>
@@ -1217,7 +1220,6 @@ Tocca per personalizzare…</string>
     <string name="InuMessageMenuTriggerBoth">Tocco o pressione prolungata</string>
     <string name="InuMessageMenuSwipe">Scelta con scorrimento</string>
     <string name="InuMessageMenuSwipeInfo">Scorri con il dito su un’azione e rilascia per eseguirla</string>
-    <string name="InuNewProfileDesign">Nuovo design del profilo</string>
     <string name="InuProfileDates">Date di gruppo e canale</string>
     <string name="InuProfileUpgraded">Conversione in supergruppo: %s</string>
     <string name="InuProfileEarliest">Primo messaggio visibile: %s</string>
@@ -1426,6 +1428,7 @@ Tocca per personalizzare…</string>
     <string name="InuMd3PlayerTracks_one">%1$d traccia</string>
     <string name="InuMd3PlayerTracks_other">%1$d tracce</string>
     <string name="InuMd3PlayerUpNext">Prossimo</string>
+    <string name="InuMathFormulas">Mostra formule LaTeX nei messaggi</string>
     <string name="InuMediaAndCalls">Media e chiamate</string>
     <string name="InuMediaSaving">Salvataggio e condivisione</string>
     <string name="InuMediaSpoilerLabel">Contenuto nascosto</string>
@@ -2149,6 +2152,10 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="InuProfileInfoRowsOrderInfo">Riordinare o nascondere telefono, bio e username nel profilo. Trascinare per spostare, interruttore per nascondere.</string>
     <string name="InuProfileInfoRowsReset">Ripristina predefiniti</string>
     <string name="InuProfileJoinDate">Data di iscrizione</string>
+    <string name="InuLocalProfilePhotos">Nascondi le foto del profilo di singole persone</string>
+    <string name="InuLocalProfilePhotosInfo">Usa il menu del profilo per nascondere o mostrare la foto su questo dispositivo. Disattivando questa opzione vedrai tutte le foto e le tue scelte verranno conservate.</string>
+    <string name="InuLocalProfilePhotoHide">Nascondi la foto del profilo su questo dispositivo</string>
+    <string name="InuLocalProfilePhotoShow">Mostra di nuovo la foto del profilo</string>
     <string name="InuProfilePhotoGradientFade">Disattiva la sfocatura della foto del profilo</string>
     <string name="InuProfilePhotosDeleted">Tutte le foto del profilo eliminate</string>
     <string name="InuProfilePhotosDeletedCount">Eliminate %1$d foto del profilo</string>
@@ -2368,7 +2375,10 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="InuSearchFilterRound">Rotondi</string>
     <string name="InuSearchFilterVideos">Video</string>
     <string name="InuSearchFilterVoice">Vocali</string>
+    <string name="InuAdvancedGlobalSearch">Ricerca avanzata dei messaggi nella ricerca principale</string>
+    <string name="InuAdvancedGlobalSearchInfo">Usa from:, type:, ext:, after:, before:, virgolette o -parola. Inizia con case: per distinguere maiuscole e minuscole. Aggiungi regex: dopo il termine, ad esempio report regex:202[56]. I filtri si applicano ai risultati di Telegram.</string>
     <string name="InuSearchFromGlobal">Scegli il mittente globalmente</string>
+    <string name="InuSearchServerFilters">Combina i filtri per mittente, media e data sul server durante la ricerca nella chat</string>
     <string name="InuSearchJoinedChannels">Includi i canali a cui sei iscritto nella ricerca dei canali</string>
     <string name="InuSearchFromGlobalInfo">Quando filtri la ricerca per mittente, include anche gli utenti trovati globalmente, non solo i membri della chat</string>
     <string name="InuSearchOpenLink">Apri %1$s</string>
@@ -2982,4 +2992,8 @@ Anche concedendoli, un plugin può comunque:</string>
     <string name="InuQuoteDeletedRepliesInfo">Rispondendo a un messaggio eliminato e conservato viene inviato come citazione; inoltrandolo si invia una copia.</string>
     <string name="InuTranslateSheetSwitcher">Scelta del traduttore</string>
     <string name="InuTranslateSheetSwitcherInfo">Tocca il titolo della finestra di traduzione per scegliere il traduttore. Aggiunge il pulsante Copia.</string>
+    <string name="InuBestStoryPlayback">Massima qualità delle storie</string>
+    <string name="InuBestStoryPlaybackInfo">Usa il miglior video disponibile per il tuo account anche in roaming. Consuma più dati.</string>
+    <string name="InuBestStoryPosts">Pubblica storie di qualità superiore</string>
+    <string name="InuBestStoryPostsInfo">Video a 3 Mbps e foto a 1080 × 1920.</string>
 </resources>

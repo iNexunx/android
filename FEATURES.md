@@ -44,7 +44,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE201 | burn message | active | a menu item on your own messages deletes the message for the other side and keeps your copy in the chat whatever the anti-deletion switches say; off by default (2026-12-13) |
 | FE256 | archive quick exclusions | active | per-chat and per-user/bot Delete exclusion and Edit exclusion quick toggles in the chat entinyGram menu and profile overflow menu (Default, Never save, Always save), backed by Where to save; setting Never save for a user or bot excludes them in both DMs and group chats |
 | FE257 | disable local reply to deleted messages | active | optional toggle under Save deleted messages that disables replying and quoting on locally kept deleted messages, clears the reply bar if a target message is deleted while composing, and strips the reply before sending; off by default |
-| FE260 | archive import | active | export the archive as a zip with formatting and media, and restore it, or import the database of AyuGram and related clients, with attachments from their folder |
+| FE260 | archive import | active | export the archive as a zip with formatting and media, and restore it, import an AyuGram database with its attachments folder, or exchange deleted messages and edits in an unencrypted AyuGram ZIP (database-export.sqlite and media/). Use the native ZIP to preserve full message metadata |
 | FE261 | liquid press | active | round buttons swell and stretch after the finger while pressed, off by default in the iOS design group - *inspired by iOS Experience* |
 | FE262 | pop-up message menu | active | split the message menu into separate cards that spring into place, off by default - *inspired by the AyuGram menu, issue #272* |
 | FE205 | hidden message details | removed | separate switch retired when the extra rows were merged into FE104 (2026-12-20) |
@@ -82,12 +82,13 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE272 | copy username as @handle | active | optional toggle that makes tapping a profile username copy @name instead of a t.me link; idea from a plugin by t.me/zokav; off by default |
 | FE273 | quote deleted messages | active | optional toggle that sends a reply to a kept deleted message as a quote and forwards it as a copy; idea from a plugin by t.me/zokav; off by default |
 | FE274 | translation window switcher | active | optional toggle that picks the translator from the title of the translation window and adds a Copy button; idea from a plugin by t.me/zokav; off by default |
+| FE283 | story quality | active | two off-by-default switches for the best available playback copy and posting at 3 Mbps or 1080 × 1920 for photos. Inspired by [HushTelegram](https://github.com/SysAdminDoc/HushTelegram/commit/46f29f8588f18ecd3846f9f1d9517739dfdeb7ad) |
 
 ### unlocks & restrictions
 
 | id | feature | status | details |
 | --- | --- | --- | --- |
-| FE026 | device spoof | active | custom device name (or a random pick from 16 phone presets per launch), system and app version, hidden time zone and install source |
+| FE026 | device spoof | active | available from the login menu before sign-in, session identity preview, custom device name (or a random pick from 16 phone presets per launch), system and app version, hidden time zone and install source |
 | FE027 | screenshots anywhere | active | disable FLAG_SECURE in protected windows, secret chats, expiring media and protected stories. applies immediately, including in chat folders |
 | FE028 | protected chats | active | one switch: forward, copy, select text and save media from private channels and chats where telegram forbids it, including albums, with background bulk download |
 | FE029 | protected content | active | save any story or auto-save viewed ones, forward without the "Forwarded from" header, re-send saved view-once media |
@@ -126,6 +127,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE235 | skip deleted bot messages | active | optionally drop deleted bot messages from chats while still saving them to the deleted messages archive | |
 | FE236 | member messages | active | optionally open a member's messages in a group from the long-press menu in the member list | |
 | FE238 | profile restrictions | active | an optional profile row says that voice messages or calls are blocked, writing needs Premium or Stars, or the read time is hidden; off by default |
+| FE275 | advanced global message search | active | optional operators, case: and regex: in main search message results |
 | FE240 | joined channel search | active | optionally include joined channels from personal results in Channels search | |
 | FE242 | proxy list menu | active | an optional three-dot menu in the proxy list sorts by ping or by date added, checks all proxies, imports links from the clipboard, copies or shares all of them and deletes unavailable ones | |
 | FE241 | strict downloads | active | optionally reject incomplete downloads and ignore late chunks on cancellation | |
@@ -142,7 +144,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE051 | ios-style design | active | compact bottom bar, compact header pill with adjustable avatar placement, ios input bar with borderless accent buttons and a voice-reactive recording panel, taller chat list rows, message menu as a card over a blurred chat, unread counter on the header back button - *inspired by iOs_pop_up (Gabiitha)* |
 | FE052 | liquid glass controls | active | live preview, separate ios bottom-bar transparency, and a reset for glass settings - *inspired by LiquidGram and Easygram* |
 | FE053 | ios glass details | active | a brief highlight on the selected tab, denser glass behind message actions, and a soft blur under the chat header |
-| FE054 | ios profile | replaced | Telegram 13.4.6's native redesign with entiny icons is available under Profile → New profile design (2026-12-08) |
+| FE054 | ios profile | upstream | Telegram 13.5.0 shows the redesigned profile on high-performance devices by itself, the fork toggle is gone (2026-12-30) |
 | FE055 | ios message menu gestures | active | open the ios-style message menu on long press, with selection moved to a Select item, and slide your finger to an action - *inspired by iOS Message Menu (@nufxa)* |
 | FE056 | themes & chrome | active | standalone amoled, Tele Material You colors for Monet themes, liquid-glass refraction, tint and blur strength, avatar corner radius, action button colors, chat input text size, optional font scaling for messages |
 | FE057 | adjustable backdrop blur behind message menus -… | active | adjustable backdrop blur behind message menus - *inspired by NagramXF* |
@@ -169,6 +171,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE078 | convenient link copying | active | copy links to settings as `t.me/entinySettings` links that are easy to share, off by default |
 | FE079 | custom channel feed | active | all subscribed channels in one chat-style timeline with grouped albums, a jump button for newer posts, categories, folders, Liquid Glass and a mode switch alongside Telegram News |
 | FE255 | shorten long messages | active | cut long messages, posts and captions in all chats and the channel feed after a few lines with an inline Show more link |
+| FE276 | local profile photos | active | hide or restore selected people’s avatars from their profile, independently per account |
 | FE080 | blocked avatars | plugin | replaced avatars of blocked users; moved to a [plugin](https://github.com/entinyGram/plugins/tree/main/plugins/features/blocked-avatars) (2026-12-02) |
 | FE081 | colored online dots | plugin | colored presence dots; moved to a [plugin](https://github.com/entinyGram/plugins/tree/main/plugins/features/presence-dots) (2026-12-02) |
 | FE082 | disable profile avatar blur | removed | duplicate of the profile photo blur switch (2026-11-30) |
@@ -213,6 +216,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE110 | text & input fixes | active | better url parsing, separator after mention, keyboard stays up when scrolling a chat with a draft |
 | FE111 | long-press to close the pinned panel | active | until a new pin, or always in this chat |
 | FE112 | return after a pinned jump | active | the down button takes you back to where you were reading after jumping to a pinned message |
+| FE279 | message formulas | active | render inline and display LaTeX locally without rewriting message text |
 | FE113 | no confirmation for links | active | external links open without the "Open link" dialog |
 | FE114 | zalgo filter | active | limits stacked marks in messages, captions, names, profiles, previews, stories and notifications without editing the original text |
 | FE182 | no-quote forward next to forward in the selection bar | active | optional top-bar No-Quote forward button beside Forward in message selection mode (off by default, hidden when Forward Pro offers the same sender control) - *inspired by Novagram (azadevs), PR #121 (Graveyard9988)* |
@@ -232,7 +236,7 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE246 | call the app Telegram | active | show the name Telegram in the launcher and inside the app while keeping the chosen icon; the system notification header keeps the package name. off by default |
 | FE247 | inline markdown links | active | a message typed as `[text](https://…)` is sent as a link. off by default |
 | FE189 | reply by swiping either way | active | swiping a message right replies too, instead of going back; off by default |
-| FE208 | advanced in-chat search | active | regex toggle with a per-message time limit, case-sensitive toggle, operators `from:` `type:` `ext:` `after:` `before:`, "exact phrases" and `-exclusions`, matching inside hidden link targets and document file names, and three new filter items (links, stickers, forwarded) - *tracks [HushTelegram#139](https://github.com/SysAdminDoc/HushTelegram/issues/139)* |
+| FE208 | advanced in-chat search | active | optional combined server-side sender, media and date filters with local verification, regex toggle with a per-message time limit, case-sensitive toggle, operators `from:` `type:` `ext:` `after:` `before:`, "exact phrases" and `-exclusions`, matching inside hidden link targets and document file names, and three new filter items (links, stickers, forwarded) - *tracks [HushTelegram#139](https://github.com/SysAdminDoc/HushTelegram/issues/139)* |
 | FE197 | shadow ban | active | hide messages from selected users, bots and channels across groups, comments and notifications without blocking them on Telegram, straight from the message menu, profile menu or the Shadow ban list; off by default |
 | FE198 | remove media metadata | active | remove location, camera and date tags from outgoing JPEG, PNG, WebP, HEIC, HEIF, AVIF, MP4 and MOV copies, including files. off by default - *inspired by [wwgtr](https://github.com/wwgtr/android/commit/60cca95a907ec16d29ea56f97459c3193e37a8bc)* |
 | FE230 | misleading link warning | active | optional warning on message and caption links when the destination differs from the displayed domain or Telegram path |
@@ -266,10 +270,6 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE180 | 2k video sending | active | an extra 2K step in the video quality slider for videos larger than Full HD |
 | FE181 | private channel preview | active | an invite link opens the channel to read; Join keeps it, closing it leaves. admins see the join and the leave. idea from [HushTelegram](https://github.com/SysAdminDoc/HushTelegram) via [wbydc/TelegramPatches](https://github.com/wbydc/TelegramPatches), own implementation |
 | FE249 | all files access | active | the app is listed under "All files access" in Android settings; granting it there is optional and lets the attach menu browse storage directly. a user report says it also cures a freeze on some devices |
-| FE901 | direct permission setup | active | on first launch the app goes straight to the system screens for all files access and unknown app installs, without dialogs and without repeating a step |
-| FE902 | system file picker | removed | restored Telegram's internal file picker (2026-12-30) |
-| FE903 | keep uploaded originals | replaced | files chosen for upload stay in your storage when Telegram clears its cache, archives media or removes a message's cache | replaced by an app-owned upload cache copy (2026-12-30) |
-| FE904 | upload cache copy | active | files chosen for upload are copied into app-owned cache before sending, so clearing app cache or storage removes the app's copy while the original file stays untouched |
 | FE250 | iOS design switch | active | one group under design style turns the iOS chat list, chat header, input bar, button placement, message menu and bottom bar on or off together, each still adjustable on its own screen |
 | FE251 | tabbed settings pages | active | bottom bar, chat header, message design, input bar, appearance and chat list settings are split into tabs, with the preview pinned on top where the page has one. bar style and search place are one choice each |
 | FE211 | transfer progress text | active | optional estimated transfer speed above and percentage and loaded/total size below the download or upload circle on photos, videos and gifs; off by default (issue #168) |
@@ -358,6 +358,15 @@ everything entinyGram has or had: features, then every patch. most things are to
 | FE191 | classic channel button | active | restore Join and the direct notification toggle in the channel bottom bar, also used when all News entry points are hidden |
 | FE192 | spring animations | active | spring motion for navigation, menus, sheets, tabs, lists, switches, media viewers and the player. the Material 3 tab indicator adjusts its size and opacity independently when switching tabs |
 | FE209 | sender avatar in chat list | active | optional small avatar of the last sender before the preview text in group chats, under chat list appearance |
+
+### fork additions
+
+| id | feature | status | details |
+| --- | --- | --- | --- |
+| FE901 | direct permission setup | active | on first launch the app goes straight to the system screens for all files access and unknown app installs, without dialogs and without repeating a step |
+| FE902 | system file picker | removed | restored Telegram's internal file picker (2026-12-30) |
+| FE903 | keep uploaded originals | replaced | files chosen for upload stay in your storage when Telegram clears its cache, archives media or removes a message's cache | replaced by an app-owned upload cache copy (2026-12-30) |
+| FE904 | upload cache copy | active | files chosen for upload are copied into app-owned cache before sending, so clearing app cache or storage removes the app's copy while the original file stays untouched |
 
 ## inugram base
 
@@ -518,7 +527,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 | FI128 | customizable max input lines | inherited | 🐶 customizable max input lines (and bumped default) |
 | FI129 | voice recorder moved into attachments drawer | inherited | 🐶 voice recorder moved into attachments drawer |
 | FI130 | camera placement in the attach panel | inherited | 🐶 camera placement in the attach panel: instant (stock), static, floating button or bottom tab. the last two free up the grid cell |
-| FI131 | custom formatting popup ui | inherited | 🐶 custom formatting popup ui (better ux for span manipulation) |
+| FI131 | custom formatting popup ui | inherited | 🐶 custom formatting popup ui (better ux for span manipulation), optionally with text labels instead of icons |
 | FI132 | customizable text classifier | inherited | 🐶 customizable text classifier (native / improved / off) - reduces false positive expansions |
 | FI133 | show custom emoji *after* regular ones in `:smile` emoji… | inherited | show custom emoji *after* regular ones in `:smile` emoji suggestion popup |
 | FI134 | "delete for both/all" default checkbox state | inherited | "delete for both/all" default checkbox state |
@@ -634,7 +643,7 @@ from inugram's `FEATURES.md` at the last common commit 65b25bd0b. presence in ou
 
 every patch that ever existed on `main`, built from git history. `E` lived in the `entiny` group, `I` lived in an inugram group. patches with neither go by the first author.
 
-### patches: entinyGram (531)
+### patches: entinyGram (532)
 
 | id | patch | status | what | why / when |
 | --- | --- | --- | --- | --- |
@@ -662,6 +671,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E566 | paranoia-channels | active | keep chats hidden by paranoia mode out of the Channels search tab |  |
 | E598 | paranoia-gifts-subscriptions | active | hide own gifts, paid subscriptions and the stars rating in paranoia mode |  |
 | E599 | proxy-sponsor-stories | active | hide stories of channels you have not joined, together with the proxy sponsor chat |  |
+| E628 | story-quality | active | select story playback and publishing quality independently | |
 | E017 | bypass-noforwards | merged | allow forwarding from content-protected chats | into protected content and screenshot patches (2026-08-19, 34e433191) |
 | E018 | abi-toggle | merged | add ABI filter toggle driven by ABI_FILTERS env var | squashed into a bigger patch (2026-08-16, 773f2e065) |
 | E019 | unlock-chat-translation | merged | allow translating whole chats without premium | squashed into a bigger patch (2026-08-17, f08e67d30) |
@@ -1160,7 +1170,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E512 | spring-animations | active | add an optional spring curve to shared interface transitions | one shared gate for the Animated* classes and tab strips; article viewer, action bar search and video quality chooser left stock (2026-12-16) |
 | E513 | ios-recording-transitions | merged | coordinate recording controls and restore accent-colored recording waves in the iOS input bar | squashed into `chat/ios-input-bar` (2026-12-16) |
 | E514 | ignore-stale-dialog-diffs | active | discard superseded asynchronous chat-list updates in debug builds | |
-| E515 | save-photo-albums-from-cache | active | save available ordinary album media from the cache or prompt to load missing files first | |
+| E515 | save-photo-albums-from-cache | active | "save all" in the media viewer saves the whole album, downloading missing files first | |
 | E516 | preserve-local-folder-order | merged | keep local chat folder positions when the synced folder order refreshes | squashed into `dialogs/local-folders` (2026-12-16) |
 | E517 | allocate-folder-id-in-editor-account | merged | allocate a new folder from the account that owns the editor | squashed into `dialogs/local-folders` (2026-12-16) |
 | E518 | restore-chat-list-membership | merged | list joined channels and returning chats, and sort sent messages by their confirmed time | squashed into `storage/restore-joined-channel-dialog` (2026-12-16) |
@@ -1170,6 +1180,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E522 | shared-spring-motion | merged | apply the spring setting to shared animations, controls, gestures after release and media transitions | squashed into `appearance/spring-animations` (2026-12-16) |
 | E523 | kept-voice-playback | active | use saved files for deleted voice messages and show the download state in chats and shared audio | |
 | E524 | external-engines | active | keep the plugin bridge and ARM64 ShadowHook initialization probe in the APK and load signed engines separately | |
+| E618 | on-device-speech | active | expose optional local voice transcription hooks to compatible plugins | |
 | E525 | m3-tab-springs | merged | animate the Material 3 tab indicator with separate size and opacity springs | squashed into `appearance/spring-animations` (2026-12-16) |
 | E526 | folder-groups | active | show local folder groups and their subfolders in the chat list and Chats menu | |
 | E527 | system-pip-close | active | hide the chat during system picture-in-picture and close the video without reopening the viewer window | |
@@ -1184,6 +1195,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E600 | collapse-long-messages | active | shorten long messages and captions with an inline Show more link | |
 | E601 | disable-deleted-replies | active | disable local replying and quoting on kept deleted messages, clear the reply bar on live delete, and strip disabled replies before sending | |
 | E602 | voice-auto-download | active | honor automatic media download settings for voice notes in chat, notification previews and next-message preloading | |
+| E623 | message-formulas | active | render supported message formulas in the layout while keeping the original text | |
 | E603 | forward-comment-after | active | send typed comment after forwarded messages in the share sheet and in-chat forward bar when enabled | |
 | E604 | channel-bottom-discuss | active | show a View Discussion button in place of Mute in joined channels with a linked discussion group | |
 | E536 | external-engine-host-build-fixes | merged | apply host.pro in library R8 release builds | custom feed parts moved into `feed/custom-feed` (2026-12-16); squashed into `plugins/external-engines` (2026-12-20) |
@@ -1241,9 +1253,13 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | E610 | anonymous-file-names | active | replace the upload name of photos and videos sent as files when the toggle is on | |
 | E611 | open-unavailable | active | ignore non-sensitive restriction reasons and show them in the profile when the toggle is on | |
 | E612 | copy-username-handle | active | copy a tapped profile username as @name when the toggle is on | |
+| E627 | local-profile-photos | active | use initials for selected people in avatar views, profiles, widgets, calls and notifications |
 | E613 | deleted-reply-quote | active | send replies to kept deleted messages as quotes and their forwards as copies | |
+| E617 | global-message-search | active | narrow message pages in the main search adapter |
 | E614 | sheet-switcher | active | pick the translator and copy the result from the translation window | |
 | E615 | thanos-empty-view | active | keep the delete animation from crashing on a row with no size | |
+| E616 | push-registration-writes | active | avoid full account saves during push registration | |
+
 | E901 | system-file-picker | removed | open the system file picker from the files button in the attach menu | restored Telegram's internal picker (2026-12-30) |
 | E902 | protect-uploaded-files | replaced | keep uploaded originals untouched by cache cleanup, archive moves and message cache deletion | replaced by upload-cache (2026-12-30) |
 | E903 | upload-cache | active | copy selected uploads into app-owned cache and remove the permanent uploaded-file protection guards | |
@@ -1559,7 +1575,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I305 | video-stream-cancel-restart | active | fix cancelled video downloads restarting forever after streaming |  |
 | I306 | hd-bluetooth-call-audio | active | play call audio as media on Bluetooth to avoid the low-quality HFP profile |  |
 | I307 | video-bubble-progress | active | make the video bubble progress bar follow inline playback |  |
-| I308 | glass-panel-keyboard-tint | active | fix out-of-bubble panel tint jumping when the keyboard opens |  |
+| I308 | glass-panel-keyboard-tint | upstream | fix out-of-bubble panel tint jumping when the keyboard opens | Telegram 13.5.0 ships the fix (2026-12-30) |
 | I309 | bot-stop-without-delete | active | stop the bot instead of deleting the chat from the profile Stop button |  |
 | I310 | long-tap-chip-profile | active | open profile by long tapping a selected user chip |  |
 | I311 | custom-emoji-reaction-litemode | active | respect lite mode for the custom emoji reaction burst |  |
@@ -1640,7 +1656,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I386 | debug-folder-slots | removed | add debug logging for dialog folder slot changes | temporary diagnostics (2026-10-14, 07b945d2e) |
 | I387 | scrim-menu-theme | dropped | respect popup menu themes | gone after a rebase or sync (2026-11-07, 2c78ef9bd) |
 | I388 | background-pending-requests | active | keep tgnet awake for pending requests in background |  |
-| I389 | tgnet-session-reset | active | fix tgnet clock offset and stale requests after session reset |  |
+| I389 | tgnet-session-reset | dropped | fix tgnet clock offset and stale requests after session reset | Telegram 13.5.0 removed the tgnet code it patched (2026-12-30) |
 | I390 | emoji-status-tabs | active | fix emoji status tabs without gifts |  |
 | I391 | case-insensitive-settings-search | active | make settings search case-insensitive |  |
 | I392 | edited-message-date | active | customizable edit date mode (send date vs edit date) |  |
@@ -1707,10 +1723,10 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I453 | slowmode-blocks-media-edit | active | allow adding or replacing message media while slow mode is active |  |
 | I454 | slowmode-edit-record-button | active | fix voice button staying invisible after editing a message during slow mode |  |
 | I455 | suggest-photo-notification | active | fix empty notification for suggested profile photo |  |
-| I456 | tgnet-msg-id-checks | active | check incoming msg_ids like tdlib so requests don't hang after reconnect |  |
+| I456 | tgnet-msg-id-checks | dropped | check incoming msg_ids like tdlib so requests don't hang after reconnect | Telegram 13.5.0 removed the tgnet code it patched (2026-12-30) |
 | I457 | transcribe-icon-stuck | active | fix voice transcribe icon animation getting stuck midway |  |
 | I458 | adaptive-action-bar-shadow | active | reduce action bar shadow |  |
-| I459 | tgnet-msg-id-binary-search | active | look up processed msg_ids with binary search |  |
+| I459 | tgnet-msg-id-binary-search | dropped | look up processed msg_ids with binary search | Telegram 13.5.0 removed the tgnet code it patched (2026-12-30) |
 | I460 | emoji-pager-fake-drag-crash | active | fix crash when emoji panel touch is cancelled during tab strip fake drag |  |
 | I461 | message-preview-open-anim | active | fix height animation when opening reply/forward options |  |
 | I462 | private-reply-multiline | active | show full text of replies to inaccessible chats |  |
@@ -1766,7 +1782,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I512 | paste-image-caption | active | keep input text as caption when pasting an image |  |
 | I513 | network-state-latch | active | re-check network on default network callback so accounts don't stay waiting for network |  |
 | I514 | search-unread-counter | active | fix unread counter alignment in search results |  |
-| I515 | rich-audio-layout | active | rich message audio looks like a regular music message |  |
+| I515 | rich-audio-layout | active | cover art on rich message audio |  |
 | I516 | scrim-double-service | active | fix service panels snapping back after the message menu closes |  |
 | I517 | forward-ripple-hotspot | active | start forward header ripple from the touch point |  |
 | I518 | about-link-collapsed-ripple | active | fix link highlight position in collapsed profile description |  |
@@ -1781,16 +1797,16 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I527 | iv-emoji-loaded | active | fix emoji staying as placeholders in instant view |  |
 | I528 | folder-limit-config | active | use the configured folder limit instead of a hardcoded 10 |  |
 | I529 | hide-profile-balance | active | hide wallet balance chip in profile |  |
-| I530 | compact-sticker-name-status | active | fix emoji status and topic chip position on stickers in compact mode |  |
+| I530 | compact-sticker-name-status | active | keep the topic chip aligned on stickers in compact mode |  |
 | I531 | star-gift-upgrade-peer | active | fix prepaid gift upgrade failing with STARGIFT_PEER_INVALID |  |
 | I532 | tag-editor-compact-mode | active | fix member tag editor preview in compact mode |  |
 | I533 | wallet-engine-source-build | active | build the wallet engine from source as a rust bundle |  |
 | I534 | call-background-rotation-gap | active | fix a gap in the call background after rotation |  |
-| I535 | reconnect-on-foreground | active | restart connection attempts when the app returns from background |  |
+| I535 | reconnect-on-foreground | dropped | restart connection attempts when the app returns from background | Telegram 13.5.0 removed the tgnet code it patched (2026-12-30) |
 | I536 | profile-photo-counter-overlap | active | keep the expanded profile photo counter off the edit button |  |
 | I537 | profile-shared-media-recycle-crash | active | fix a profile crash when shared media reappears before layout |  |
 | I538 | debug-dialogs-list | active | debug helpers for the dialogs list |  |
-| I539 | emoji-comment-button-over-reply | active | keep the comment button of emoji-only posts off the reply panel |  |
+| I539 | emoji-comment-button-over-reply | upstream | keep the comment button of emoji-only posts off the reply panel | Telegram 13.5.0 ships the fix (2026-12-30) |
 | I540 | save-uncached-media | active | save not yet downloaded media to Gallery and Downloads |  |
 | I541 | news-standalone | active | open news as a standalone page from the drawer |  |
 | I542 | news-feed-offthread-messages | active | build news feed messages off the main thread |  |
@@ -1802,7 +1818,7 @@ every patch that ever existed on `main`, built from git history. `E` lived in th
 | I548 | news-post-footer | active | reactions bar and comments button under expanded news posts |  |
 | I549 | news-text-action-ripple | active | stop news posts lighting up when a tap does not open them |  |
 | I550 | scheduled-overwrites-history | active | prevent scheduled messages and quick replies from overwriting chat history |  |
-| I551 | vector-long-response | active | decode 64-bit vector RPC responses without truncating values |  |
+| I551 | vector-long-response | upstream | decode 64-bit vector RPC responses without truncating values | Telegram 13.5.0 ships the fix (2026-12-30) |
 | I552 | forum-mark-as-read | active | mark forums with unread topics as read from the chat list |  |
 | I553 | gift-sheet-swipe-dismiss | active | keep the gift sheet gesture active during sideways drift |  |
 | I554 | photo-paint-quality | active | preserve drawing and text quality when sending HD photos |  |

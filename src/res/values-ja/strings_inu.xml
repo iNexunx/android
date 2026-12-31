@@ -665,6 +665,7 @@
     <string name="InuDeviceSpoofHideTzInfo">実際のタイムゾーンの代わりにUTCを報告します。</string>
     <string name="InuDeviceSpoofInfo">設定 → デバイスでこのアプリがどう表示されるかを変更します。</string>
     <string name="InuDeviceSpoofInvalid">無効な値です。改行のないテキストを使用してください（最大%1$d文字）。</string>
+    <string name="InuDeviceSpoofLoginHint">ログイン前に端末情報を選び、コードをリクエストする前や他の方法でログインする前に、変更を適用して再起動してください。既存のセッションは保存済みの情報を保持します。</string>
     <string name="InuDeviceSpoofModel">デバイスモデル</string>
     <string name="InuDeviceSpoofNotSet">変更なし</string>
     <string name="InuDeviceSpoofPreset">デバイス</string>
@@ -672,11 +673,12 @@
     <string name="InuDeviceSpoofPresetRandom">起動ごとにランダム</string>
     <string name="InuDeviceSpoofPresetReal">実際のデバイス</string>
     <string name="InuDeviceSpoofPreview">表示イメージ</string>
+    <string name="InuDeviceSpoofSession">保存済みのセッション情報</string>
     <string name="InuDeviceSpoofSystem">システムバージョン</string>
     <string name="InuDeviceSpoofVerify">Telegramに見えている内容を確認</string>
     <string name="InuDeviceSpoofVerifyFailed">セッションを読み込めませんでした。</string>
-    <string name="InuDeviceSpoofVerifyMatch">設定と一致しています。</string>
-    <string name="InuDeviceSpoofVerifyMismatch">まだ一致していません。まずアプリを再起動してください。サーバーがこのセッション作成時の名前を保持している可能性があります。</string>
+    <string name="InuDeviceSpoofVerifyMatch">端末モデルとシステムバージョンが保存済みのセッション情報と一致しています。</string>
+    <string name="InuDeviceSpoofVerifyMismatch">端末モデルまたはシステムバージョンが保存済みのセッション情報と異なります。</string>
     <string name="InuDeviceSpoofVerifyResult">このセッションでTelegramに見えている内容:\nデバイス: %1$s\nシステム: %2$s\nアプリ: %3$s %4$s\n\n期待値:\nデバイス: %5$s\nシステム: %6$s\n\n%7$s</string>
     <string name="InuDeviceSpoofWarning">自己申告の端末情報のみ変更されます。IP・アクティビティ・アプリ署名・証明は本物のため、Telegramは非公式クライアントと判別できます。規約違反の恐れあり。再起動後に反映。</string>
     <string name="InuDialogAvatarOpensProfile">アバターをタップでプロフィールを開く</string>
@@ -938,6 +940,7 @@
     <string name="InuFormattingPopupItems">メニュー項目</string>
     <string name="InuFormattingPopupItemsInfo">長押しで並び替え。タップで表示/非表示。</string>
     <string name="InuFormattingPopupReset">デフォルトに戻す</string>
+    <string name="InuFormattingPopupText">アイコンの代わりに文字を表示</string>
     <string name="InuForumSectionsCards">フォーラムのトピックをカード表示</string>
     <string name="InuForwardAll">すべてのメッセージを転送</string>
     <string name="InuForwardAllConfirm">このチャットの転送可能なメッセージはすべて、古いものから100件ずつ選択したチャットに送られます。時間がかかることがあります。</string>
@@ -1199,7 +1202,6 @@
     <string name="InuMessageMenuTriggerBoth">タップまたは長押し</string>
     <string name="InuMessageMenuSwipe">スワイプで選択</string>
     <string name="InuMessageMenuSwipeInfo">指を項目までスライドして離すと実行します</string>
-    <string name="InuNewProfileDesign">新しいプロフィールデザイン</string>
     <string name="InuProfileDates">グループとチャンネルの日付</string>
     <string name="InuProfileUpgraded">スーパーグループへの移行: %s</string>
     <string name="InuProfileEarliest">表示できる最古のメッセージ: %s</string>
@@ -1408,6 +1410,7 @@
     <string name="InuMd3PlayerTracks_one">%1$d 曲</string>
     <string name="InuMd3PlayerTracks_other">%1$d 曲</string>
     <string name="InuMd3PlayerUpNext">次に再生</string>
+    <string name="InuMathFormulas">メッセージ内の LaTeX 数式を表示</string>
     <string name="InuMediaAndCalls">メディアと通話</string>
     <string name="InuMediaSaving">保存と共有</string>
     <string name="InuMediaSpoilerLabel">スポイラー</string>
@@ -2115,6 +2118,10 @@
     <string name="InuProfileInfoRowsOrderInfo">プロフィールの電話番号、自己紹介、ユーザー名の行を並べ替え・非表示にできます。ドラッグで移動、スイッチで非表示。</string>
     <string name="InuProfileInfoRowsReset">デフォルトに戻す</string>
     <string name="InuProfileJoinDate">参加日</string>
+    <string name="InuLocalProfilePhotos">特定のユーザーのプロフィール写真を非表示にする</string>
+    <string name="InuLocalProfilePhotosInfo">プロフィールのメニューから、この端末で写真を非表示にしたり再表示したりできます。オフにすると選択内容を保存したまま、すべての写真を表示します。</string>
+    <string name="InuLocalProfilePhotoHide">この端末でプロフィール写真を非表示にする</string>
+    <string name="InuLocalProfilePhotoShow">プロフィール写真を再表示する</string>
     <string name="InuProfilePhotoGradientFade">プロフィール写真のぼかしを無効化</string>
     <string name="InuProfilePhotosDeleted">すべてのプロフィール写真を削除しました</string>
     <string name="InuProfilePhotosDeletedCount">%1$d 枚のプロフィール写真を削除しました</string>
@@ -2331,7 +2338,10 @@
     <string name="InuSearchFilterRound">ビデオメッセージ</string>
     <string name="InuSearchFilterVideos">動画</string>
     <string name="InuSearchFilterVoice">ボイス</string>
+    <string name="InuAdvancedGlobalSearch">メイン検索のメッセージを詳細検索</string>
+    <string name="InuAdvancedGlobalSearchInfo">from:、type:、ext:、after:、before:、引用符、-単語が使えます。大文字と小文字を区別するには先頭に case: を付けます。検索語の後に regex: を追加できます（例 report regex:202[56]）。Telegram が返した結果にフィルターが適用されます。</string>
     <string name="InuSearchFromGlobal">グローバルから送信者を選択</string>
+    <string name="InuSearchServerFilters">チャット検索時に送信者、メディア、日付の条件をサーバー側で組み合わせる</string>
     <string name="InuSearchJoinedChannels">チャンネル検索に参加中のチャンネルを含める</string>
     <string name="InuSearchFromGlobalInfo">チャット内検索で送信者を絞り込むとき、チャットメンバーだけでなくグローバルで見つかったユーザーも含める</string>
     <string name="InuSearchOpenLink">%1$s を開く</string>
@@ -2946,4 +2956,8 @@
     <string name="InuQuoteDeletedRepliesInfo">保存された削除済みメッセージに返信すると引用として送信し、転送するとコピーを送信します。</string>
     <string name="InuTranslateSheetSwitcher">翻訳エンジン切り替え</string>
     <string name="InuTranslateSheetSwitcherInfo">翻訳ウィンドウのタイトルをタップして翻訳エンジンを選びます。コピーボタンを追加します。</string>
+    <string name="InuBestStoryPlayback">ストーリーを最高画質で再生</string>
+    <string name="InuBestStoryPlaybackInfo">ローミング中もアカウントで利用できる最高画質の動画を再生します。通信量が増えます。</string>
+    <string name="InuBestStoryPosts">ストーリーを高画質で投稿</string>
+    <string name="InuBestStoryPostsInfo">動画は3 Mbps、写真は1080 × 1920で出力します。</string>
 </resources>

@@ -17,6 +17,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.IUpdateLayout
 import desu.inugram.helpers.maps.MapsHelper
+import org.telegram.tlgen.*
 
 class ApplicationLoaderImpl : BaseApplicationLoaderImpl() {
     override fun isStandalone(): Boolean = true
@@ -50,7 +51,7 @@ class ApplicationLoaderImpl : BaseApplicationLoaderImpl() {
         return true
     }
 
-    override fun showUpdateAppPopup(context: Context, update: TLRPC.TL_help_appUpdate, account: Int): Boolean {
+    override fun showUpdateAppPopup(context: Context, update: TLGen_help_AppUpdate_appUpdate, account: Int): Boolean {
         if (popup?.isShowing == true) return true
         try {
             popup = UpdateAppAlertDialog(context, update, account).also { it.show() }

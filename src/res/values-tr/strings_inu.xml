@@ -665,6 +665,7 @@
     <string name="InuDeviceSpoofHideTzInfo">Gerçek saat dilimi yerine UTC bildir.</string>
     <string name="InuDeviceSpoofInfo">Bu uygulamanın Ayarlar → Cihazlar bölümünde nasıl görüneceğini değiştirin.</string>
     <string name="InuDeviceSpoofInvalid">Geçersiz değer. Satır sonu olmayan düz metin kullanın (en fazla %1$d karakter).</string>
+    <string name="InuDeviceSpoofLoginHint">Oturum açmadan önce cihaz bilgilerini seçin. Kod istemeden veya başka bir giriş yöntemi kullanmadan önce değişiklikleri uygulayıp yeniden başlatın. Mevcut oturumların kayıtlı bilgileri korunur.</string>
     <string name="InuDeviceSpoofModel">Cihaz modeli</string>
     <string name="InuDeviceSpoofNotSet">Değiştirilmedi</string>
     <string name="InuDeviceSpoofPreset">Cihaz</string>
@@ -672,11 +673,12 @@
     <string name="InuDeviceSpoofPresetRandom">Her açılışta rastgele</string>
     <string name="InuDeviceSpoofPresetReal">Gerçek cihaz</string>
     <string name="InuDeviceSpoofPreview">Nasıl görünecek</string>
+    <string name="InuDeviceSpoofSession">Kayıtlı oturum bilgileri</string>
     <string name="InuDeviceSpoofSystem">Sistem sürümü</string>
     <string name="InuDeviceSpoofVerify">Telegram\'ın ne gördüğünü kontrol et</string>
     <string name="InuDeviceSpoofVerifyFailed">Oturumlar yüklenemedi.</string>
-    <string name="InuDeviceSpoofVerifyMatch">Ayarlarınızla eşleşiyor.</string>
-    <string name="InuDeviceSpoofVerifyMismatch">Henüz eşleşmiyor. Önce uygulamayı yeniden başlatın; sunucu bu oturum oluşturulduğundaki adı koruyor olabilir.</string>
+    <string name="InuDeviceSpoofVerifyMatch">Cihaz modeli ve sistem sürümü kayıtlı oturum bilgileriyle eşleşiyor.</string>
+    <string name="InuDeviceSpoofVerifyMismatch">Cihaz modeli veya sistem sürümü kayıtlı oturum bilgileriyle eşleşmiyor.</string>
     <string name="InuDeviceSpoofVerifyResult">Telegram bu oturum için şunu görüyor:\nCihaz: %1$s\nSistem: %2$s\nUygulama: %3$s %4$s\n\nBeklenen:\nCihaz: %5$s\nSistem: %6$s\n\n%7$s</string>
     <string name="InuDeviceSpoofWarning">Yalnızca bildirilen cihaz bilgileri değişir. IP, etkinlik, uygulama imzası ve doğrulama gerçek kalır; Telegram yine de resmi olmayan istemciyi anlayabilir. Koşulları ihlal edebilir. Yeniden başlatınca uygulanır.</string>
     <string name="InuDialogAvatarOpensProfile">Profili açmak için avatara dokun</string>
@@ -940,6 +942,7 @@
     <string name="InuFormattingPopupItems">Açılır pencere düğmeleri</string>
     <string name="InuFormattingPopupItemsInfo">Yeniden sıralamak için uzun basın. Görünürlüğü değiştirmek için dokunun.</string>
     <string name="InuFormattingPopupReset">Varsayılanlara sıfırla</string>
+    <string name="InuFormattingPopupText">Simge yerine metin</string>
     <string name="InuForumSectionsCards">Forum konularında kart bölümleri</string>
     <string name="InuForwardAll">Tüm mesajları ilet</string>
     <string name="InuForwardAllConfirm">Bu sohbetteki iletilebilen her mesaj, en eskiden başlayarak 100\'lük gruplar halinde seçilen sohbetlere gider. Biraz sürebilir.</string>
@@ -1202,7 +1205,6 @@
     <string name="InuMessageMenuTriggerBoth">Dokunma veya uzun basma</string>
     <string name="InuMessageMenuSwipe">Kaydırarak seçme</string>
     <string name="InuMessageMenuSwipeInfo">Parmağınızı bir işleme kaydırın ve çalıştırmak için bırakın</string>
-    <string name="InuNewProfileDesign">Yeni profil tasarımı</string>
     <string name="InuProfileDates">Grup ve kanal tarihleri</string>
     <string name="InuProfileUpgraded">Süper gruba yükseltildi: %s</string>
     <string name="InuProfileEarliest">Görünen en eski mesaj: %s</string>
@@ -1411,6 +1413,7 @@
     <string name="InuMd3PlayerTracks_one">%1$d parça</string>
     <string name="InuMd3PlayerTracks_other">%1$d parça</string>
     <string name="InuMd3PlayerUpNext">Sıradaki</string>
+    <string name="InuMathFormulas">Mesajlarda LaTeX formüllerini göster</string>
     <string name="InuMediaAndCalls">Medya ve aramalar</string>
     <string name="InuMediaSaving">Kaydetme ve paylaşma</string>
     <string name="InuMediaSpoilerLabel">Sürpriz</string>
@@ -2123,6 +2126,10 @@
     <string name="InuProfileInfoRowsOrderInfo">Profilinizdeki telefon, biyografi ve kullanıcı adı satırlarını yeniden sıralayın veya gizleyin. Taşımak için sürükleyin, gizlemek için anahtarı kapatın.</string>
     <string name="InuProfileInfoRowsReset">Varsayılana sıfırla</string>
     <string name="InuProfileJoinDate">Katılma Tarihi</string>
+    <string name="InuLocalProfilePhotos">Belirli kişilerin profil fotoğraflarını gizle</string>
+    <string name="InuLocalProfilePhotosInfo">Bu cihazda fotoğrafı gizlemek veya yeniden göstermek için profil menüsünü kullanın. Seçenek kapatıldığında tüm fotoğraflar görünür ve tercihleriniz korunur.</string>
+    <string name="InuLocalProfilePhotoHide">Bu cihazda profil fotoğrafını gizle</string>
+    <string name="InuLocalProfilePhotoShow">Profil fotoğrafını tekrar göster</string>
     <string name="InuProfilePhotoGradientFade">Profil fotoğrafı bulanıklığını devre dışı bırak</string>
     <string name="InuProfilePhotosDeleted">Tüm profil fotoğrafları silindi</string>
     <string name="InuProfilePhotosDeletedCount">%1$d profil fotoğrafı silindi</string>
@@ -2340,7 +2347,10 @@
     <string name="InuSearchFilterRound">Görüntülü Mesajlar</string>
     <string name="InuSearchFilterVideos">Videolar</string>
     <string name="InuSearchFilterVoice">Sesli Mesajlar</string>
+    <string name="InuAdvancedGlobalSearch">Ana aramada gelişmiş mesaj araması</string>
+    <string name="InuAdvancedGlobalSearchInfo">Telegram sonuçlarını süzmek için from:, type:, ext:, after:, before:, tırnak işareti veya -kelime kullanın. Büyük ve küçük harf ayrımı için case: ile başlayın. Arama teriminden sonra regex: ekleyebilirsiniz. Örnek: report regex:202[56].</string>
     <string name="InuSearchFromGlobal">Göndereni küresel olarak seç</string>
+    <string name="InuSearchServerFilters">Sohbet aramasında gönderen, medya ve tarih filtrelerini sunucuda birleştir</string>
     <string name="InuSearchJoinedChannels">Kanal aramasında katıldığım kanalları göster</string>
     <string name="InuSearchFromGlobalInfo">Sohbet aramasını gönderene göre filtrelerken yalnızca sohbet üyelerini değil, küresel olarak eşleşen kullanıcıları da dahil eder</string>
     <string name="InuSearchOpenLink">%1$s bağlantısını aç</string>
@@ -2955,4 +2965,8 @@
     <string name="InuQuoteDeletedRepliesInfo">Saklanan silinmiş bir mesaja yanıt vermek onu alıntı olarak, iletmek ise kopya olarak gönderir.</string>
     <string name="InuTranslateSheetSwitcher">Çevirmen seçici</string>
     <string name="InuTranslateSheetSwitcherInfo">Çevirmeni seçmek için çeviri penceresinin başlığına dokunun. Kopyala düğmesi ekler.</string>
+    <string name="InuBestStoryPlayback">Hikâyeleri en yüksek kalitede oynat</string>
+    <string name="InuBestStoryPlaybackInfo">Dolaşımda bile hesabın için sunulan en iyi videoyu kullanır. Daha fazla veri tüketir.</string>
+    <string name="InuBestStoryPosts">Hikâyeleri yüksek kalitede paylaş</string>
+    <string name="InuBestStoryPostsInfo">Videolar 3 Mbps, fotoğraflar 1080 × 1920 olarak hazırlanır.</string>
 </resources>
