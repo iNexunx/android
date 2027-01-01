@@ -1138,6 +1138,12 @@
     <string name="InuHideRichEditorButton">پنهان کردن دکمه ویرایشگر متن غنی</string>
     <string name="InuHideSendAsPicker">پنهان کردن انتخابگر «ارسال به‌عنوان»</string>
     <string name="InuHideSendAsPickerInfo">برای نمایش موقت، دکمه ایموجی را نگه دارید</string>
+    <string name="InuAccountSendAs">ارسال با حساب دیگر</string>
+    <string name="InuAccountSendAsInfo">از منوی فرستنده، حساب دیگری را که عضو این گروه است انتخاب کنید. پیش‌نویس هر حساب جدا می‌ماند.</string>
+    <string name="InuRestoreSender">بازگشت پس از ارسال</string>
+    <string name="InuRestoreSenderInfo">پس از تأیید ارسال توسط تلگرام، به حساب قبلی برگردید.</string>
+    <string name="InuOtherSender">تغییر حساب</string>
+    <string name="InuSenderUnavailable">تغییر حساب با این پاسخ ممکن نیست. گروه را با حساب دیگر باز کنید و همان‌جا پاسخ دهید.</string>
     <string name="InuHideSimilarChannelsTab">پنهان کردن زبانه کانال‌های مشابه</string>
     <string name="InuHideSponsoredMessages">پنهان کردن پیام‌های تبلیغاتی</string>
     <string name="InuHideSponsoredMessagesInfo">تبلیغات حمایت‌شده کانال‌ها را غیرفعال می‌کند و از بارگیری پیام‌های تبلیغاتی جلوگیری می‌کند</string>
@@ -1214,6 +1220,7 @@
     <string name="InuJumpToBeginning">پرش به ابتدا</string>
     <string name="InuKeepChatsInStack">باز نگه داشتن گفتگوهای قبلی</string>
     <string name="InuKeepChatsInStackInfo">باز کردن گفتگوی دیگر، گفتگوهای پشت آن را نمی‌بندد</string>
+    <string name="InuKeepForMe">روی این دستگاه برای من نگه دار</string>
     <string name="InuKeepKeyboardWhileTyping">حفظ صفحه‌کلید هنگام تایپ</string>
     <string name="InuKeepKeyboardWhileTypingInfo">در صورت وجود متن در کادر، هنگام اسکرول پنهان نشود</string>
     <string name="InuKeepOriginalAfterTranslation">نمایش متن اصلی</string>
@@ -2281,6 +2288,8 @@
     <string name="InuRestrictedContentMode">چت‌های محافظت‌شده</string>
     <string name="InuRestrictedFeatures">دور زدن محدودیت‌ها</string>
     <string name="InuRootSystem">سیستم</string>
+    <string name="InuRoundPortraitBlur">محو کردن پس‌زمینهٔ ویدیوی گرد</string>
+    <string name="InuRoundStudioLight">نورپردازی استودیویی ویدیوی گرد</string>
     <string name="InuRoundAudioBitrate">بیت‌ریت صدای گرد</string>
     <string name="InuRoundAudioSource">منبع صدای گرد</string>
     <string name="InuRoundAudioSourceCamcorder">دوربین فیلم‌برداری</string>
@@ -2460,6 +2469,7 @@
     <string name="InuSnowflakes">دانه‌های برف</string>
     <string name="InuSortAlbumsBySize">مرتب‌سازی آلبوم‌ها بر اساس اندازه</string>
     <string name="InuSortAlbumsBySizeInfo">آلبوم‌ها در منوی پیوست به‌جای تازگی، بر اساس تعداد عکس مرتب می‌شوند</string>
+    <string name="InuSplitConversation">باز کردن دو چت در یک صفحه</string>
     <string name="InuSpoilerExtendToLineEnd">کشیدن اسپویلر تا انتهای خط</string>
     <string name="InuSpoilerExtendToLineEndInfo">وقتی متن کمی مانده به لبه تمام می‌شود، بلوک اسپویلر را تا لبه خط می‌کشد</string>
     <string name="InuSpoilers">اسپویلرها</string>
@@ -2629,6 +2639,10 @@
     <string name="InuTypingSpoofUploadRound">در حال ارسال پیام ویدیویی…</string>
     <string name="InuTypingSpoofUploadVideo">در حال ارسال ویدیو…</string>
     <string name="InuTypographyAndIcons">تایپوگرافی و نمادها</string>
+    <string name="InuUltraButton">نمایش دکمهٔ برگ در فهرست چت‌ها</string>
+    <string name="InuUltraEssential">چت‌های ضروری</string>
+    <string name="InuUltraLite">حالت فوق‌سبک</string>
+    <string name="InuUltraLiteInfo">برای بارگیری عکس و رسانه ضربه بزنید. همگام‌سازی پس‌زمینهٔ کانال‌ها و اعلان‌ها به چت‌های ضروری محدود می‌شود. تماس‌ها و هشدارهای ورود همچنان می‌رسند. سایر کانال‌ها هنگام باز شدن یا خاموش کردن این حالت به‌روز می‌شوند. همگام‌سازی و دریافت پیوست‌های آرشیو طبق تنظیمات آرشیو ادامه دارد.</string>
     <string name="InuUnifiedCornerRadius">شعاع گوشه یکپارچه</string>
     <string name="InuUnifiedCornerRadiusInfo">یک شعاع گوشه را برای همه آواتارها، از جمله موضوع‌های انجمن، اعمال کن</string>
     <string name="InuUnifiedPush">UnifiedPush</string>
@@ -2719,6 +2733,7 @@
     <string name="InuWoof">هاپ!</string>
     <string name="InuYes">بله</string>
     <string name="InuQrNotFoundInImage">هیچ کد QR در این تصویر پیدا نشد</string>
+    <string name="InuGhostRelayBlocked">فوروارد با حساب دیگر به ارسال فوری نیاز دارد. زمان‌بندی حالت روح برای این مسیر فعال است.</string>
     <string name="InuCrossAccountForwardDone">از طریق %1$s هدایت شد</string>
     <string name="InuCrossAccountForwardFailed">هدایت از طریق %1$s ممکن نشد: %2$s</string>
     <string name="InuCrossAccountForwardNotDelivered">پیام‌ها به حساب دیگر نرسیدند</string>
@@ -2922,6 +2937,19 @@
     <string name="InuFeedCategoryDeleteConfirm">این دسته حذف شود؟ اشتراک کانال‌های آن حفظ می‌شود.</string>
     <string name="InuFeedMode">حالت فید</string>
     <string name="InuFeedModeTelegramNews">اخبار تلگرام</string>
+    <string name="InuNewsReader">تنظیمات مطالعهٔ اخبار</string>
+    <string name="InuNewsLatest">باز کردن تب عضوشده‌ها و نمایش مطالب بارگذاری‌شده از جدید به قدیم</string>
+    <string name="InuNewsUnique">پنهان کردن متن تکراری بین کانال‌ها</string>
+    <string name="InuNewsManual">توقف بارگیری خودکار تصویر و ویدئوی پست‌ها</string>
+    <string name="InuNewsWords">پنهان کردن کلمات یا عبارت‌ها (جداشده با ویرگول)</string>
+    <string name="InuNewsRegex">پنهان کردن با عبارت منظم (فقط لنگر، کلاس نویسه و انتخاب)</string>
+    <string name="InuNewsLangs">فقط زبان‌های تشخیص‌داده‌شده (fa، en). خالی برای همه.</string>
+    <string name="InuNewsChannels">فقط شناسه‌های مثبت کانال‌ها، جداشده با ویرگول. خالی برای همه.</string>
+    <string name="InuNewsSelect">افزودن یا حذف کانال از فیلتر مطالعه</string>
+    <string name="InuNewsSave">ذخیرهٔ آفلاین متن</string>
+    <string name="InuNewsSaved">اخبار آفلاین</string>
+    <string name="InuNewsEmpty">با لمس طولانی پست، متن آن را اینجا ذخیره کنید.</string>
+    <string name="InuNewsFull">۱۰۰ پست ذخیره شده است. ابتدا یک مورد را حذف کنید.</string>
     <string name="InuFeedModeCustom">فید سفارشی کانال‌ها</string>
     <string name="InuFeedModeInfo">بین اخبار رسمی تلگرام و فید کانال entinyGram با پوشه‌ها و فیلترها انتخاب کنید.</string>
     <string name="InuWarnLinkMismatch">هشدار لینک‌های فریبنده</string>

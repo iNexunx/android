@@ -1134,6 +1134,12 @@
     <string name="InuHideRichEditorButton">隐藏富文本编辑器按钮</string>
     <string name="InuHideSendAsPicker">隐藏「以…身份发送」选择器</string>
     <string name="InuHideSendAsPickerInfo">长按表情按钮可临时显示</string>
+    <string name="InuAccountSendAs">使用其他账号发送</string>
+    <string name="InuAccountSendAsInfo">在发送者菜单中选择已加入本群的其他账号。各账号单独保留草稿。</string>
+    <string name="InuRestoreSender">发送后返回</string>
+    <string name="InuRestoreSenderInfo">Telegram 确认发送后返回之前的账号。</string>
+    <string name="InuOtherSender">切换账号</string>
+    <string name="InuSenderUnavailable">无法在回复此消息时切换账号。请使用其他账号打开群组并回复。</string>
     <string name="InuHideSimilarChannelsTab">隐藏\"相似频道\"标签页</string>
     <string name="InuHideSponsoredMessages">隐藏赞助消息 (AdBlock)</string>
     <string name="InuHideSponsoredMessagesInfo">禁用频道赞助广告并防止加载推广消息</string>
@@ -1209,6 +1215,7 @@
     <string name="InuJumpToBeginning">跳到开头</string>
     <string name="InuKeepChatsInStack">保留之前打开的聊天</string>
     <string name="InuKeepChatsInStackInfo">打开其他聊天时不会关闭后面的聊天</string>
+    <string name="InuKeepForMe">在此设备上保留副本</string>
     <string name="InuKeepKeyboardWhileTyping">输入时保持键盘</string>
     <string name="InuKeepKeyboardWhileTypingInfo">输入框有文字时，滚动不隐藏键盘</string>
     <string name="InuKeepOriginalAfterTranslation">显示原文</string>
@@ -2265,6 +2272,8 @@
     <string name="InuRestrictedContentMode">受保护的聊天</string>
     <string name="InuRestrictedFeatures">解除限制</string>
     <string name="InuRootSystem">系统</string>
+    <string name="InuRoundPortraitBlur">虚化视频消息背景</string>
+    <string name="InuRoundStudioLight">视频消息摄影棚灯光</string>
     <string name="InuRoundAudioBitrate">圆形视频音频码率</string>
     <string name="InuRoundAudioSource">圆形视频音频来源</string>
     <string name="InuRoundAudioSourceCamcorder">摄像机</string>
@@ -2444,6 +2453,7 @@
     <string name="InuSnowflakes">雪花</string>
     <string name="InuSortAlbumsBySize">按大小排序相册</string>
     <string name="InuSortAlbumsBySizeInfo">附件菜单中的相册按照片数量而非最近使用时间排序</string>
+    <string name="InuSplitConversation">分屏打开聊天</string>
     <string name="InuSpoilerExtendToLineEnd">剧透延伸到行末</string>
     <string name="InuSpoilerExtendToLineEndInfo">当文本接近但未达行末时，将剧透块拉伸到行边缘</string>
     <string name="InuSpoilers">剧透</string>
@@ -2613,6 +2623,10 @@
     <string name="InuTypingSpoofUploadRound">正在发送视频消息…</string>
     <string name="InuTypingSpoofUploadVideo">正在发送视频…</string>
     <string name="InuTypographyAndIcons">字体与图标</string>
+    <string name="InuUltraButton">在聊天列表中显示叶子按钮</string>
+    <string name="InuUltraEssential">重要聊天</string>
+    <string name="InuUltraLite">超轻量模式</string>
+    <string name="InuUltraLiteInfo">点击加载图片和媒体。仅重要聊天接收通知并在后台同步频道。通话和登录提醒仍会送达。其他频道会在打开时或关闭此模式后更新。存档同步和附件下载仍遵循存档设置。</string>
     <string name="InuUnifiedCornerRadius">统一圆角半径</string>
     <string name="InuUnifiedCornerRadiusInfo">将相同的圆角半径应用于所有头像，包括论坛话题</string>
     <string name="InuUnifiedPush">UnifiedPush</string>
@@ -2703,6 +2717,7 @@
     <string name="InuWoof">汪！</string>
     <string name="InuYes">是</string>
     <string name="InuQrNotFoundInImage">此图片中未找到二维码</string>
+    <string name="InuGhostRelayBlocked">通过其他账号转发需要立即发送。该账号已启用幽灵模式定时发送。</string>
     <string name="InuCrossAccountForwardDone">已通过 %1$s 转发</string>
     <string name="InuCrossAccountForwardFailed">无法通过 %1$s 转发：%2$s</string>
     <string name="InuCrossAccountForwardNotDelivered">消息未送达另一个账号</string>
@@ -2907,6 +2922,19 @@
     <string name="InuFeedCategoryDeleteConfirm">删除此分类？已订阅的频道将保留。</string>
     <string name="InuFeedMode">动态流模式</string>
     <string name="InuFeedModeTelegramNews">Telegram 新闻</string>
+    <string name="InuNewsReader">新闻阅读偏好</string>
+    <string name="InuNewsLatest">优先打开已添加，按从新到旧排列已加载的帖子</string>
+    <string name="InuNewsUnique">隐藏不同频道之间的重复文本</string>
+    <string name="InuNewsManual">停止自动加载帖子的图片和视频</string>
+    <string name="InuNewsWords">隐藏词语或短语（用英文逗号分隔）</string>
+    <string name="InuNewsRegex">用正则表达式排除（仅限锚点、字符类和分支）</string>
+    <string name="InuNewsLangs">仅显示检测到的语言（zh, en）。留空表示全部。</string>
+    <string name="InuNewsChannels">仅显示指定频道（正整数 ID，英文逗号分隔）。留空表示全部。</string>
+    <string name="InuNewsSelect">在阅读筛选中添加或移除频道</string>
+    <string name="InuNewsSave">离线保存文本</string>
+    <string name="InuNewsSaved">离线新闻</string>
+    <string name="InuNewsEmpty">长按帖子即可在此保存文本。</string>
+    <string name="InuNewsFull">已保存 100 篇帖子。请先删除一篇。</string>
     <string name="InuFeedModeCustom">自定义频道动态流</string>
     <string name="InuFeedModeInfo">在官方 Telegram 新闻与带文件夹和筛选器的 entinyGram 频道信息流之间切换。</string>
     <string name="InuWarnLinkMismatch">警告误导性链接</string>
